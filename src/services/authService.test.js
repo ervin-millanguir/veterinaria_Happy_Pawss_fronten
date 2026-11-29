@@ -1,73 +1,132 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+import api from './api'
+
 import {
-  cerrarSesion,
-  iniciarSesion,
-  listarUsuarios,
-  obtenerSesion,
   registrarUsuario,
+  iniciarSesion,
+  obtenerSesion,
+  cerrarSesion,
+  listarUsuarios,
+  validarSesionRemota,
 } from './authService'
 
+vi.mock('./api', () => ({
+  default: {
+    post: vi.fn(),
+    get: vi.fn(),
+  },
+}))
+
 const usuario = {
+  id: 1,
   nombre: 'Ana',
-  apellido: 'Pérez',
-  correo: 'ANA@correo.cl',
+  apellido: 'Perez',
+  correo: 'ana@correo.cl',
+  rol: 'dueno_mascota',
+}
+
+const datos = {
+  ...usuario,
+  correo: ' ANA@CORREO.CL ',
   contrasena: 'segura123',
+}
+
+function tokenValido() {
+  const exp = Math.floor(Date.now() / 1000) + 3600
+  return `header.${btoa(JSON.stringify({ exp }))}.firma`
 }
 
 describe('authService', () => {
   beforeEach(() => {
     localStorage.clear()
+    vi.resetAllMocks()
   })
 
-  it('registra un usuario y normaliza su correo', () => {
-    const resultado = registrarUsuario(usuario)
-
-    expect(resultado.ok).toBe(true)
-    expect(resultado.usuario.correo).toBe('ana@correo.cl')
-  })
-
-  it('rechaza un correo registrado previamente', () => {
-    registrarUsuario(usuario)
-
-    const resultado = registrarUsuario({ ...usuario, nombre: 'Otra persona' })
-
-    expect(resultado.ok).toBe(false)
-    expect(resultado.mensaje).toContain('Ya existe')
-  })
-
-  it('lista usuarios sin exponer contraseñas', () => {
-    registrarUsuario(usuario)
-
-    expect(listarUsuarios()).toEqual([
-      {
-        nombre: 'Ana',
-        apellido: 'Pérez',
-        correo: 'ana@correo.cl',
-      },
-    ])
-  })
-
-  it('inicia sesión y guarda solo los datos públicos del usuario', () => {
-    registrarUsuario(usuario)
-
-    const resultado = iniciarSesion('ana@correo.cl', 'segura123')
-
-    expect(resultado.ok).toBe(true)
-    expect(obtenerSesion()).toEqual({
-      nombre: 'Ana',
-      apellido: 'Pérez',
-      correo: 'ana@correo.cl',
+  it('registra usuario y normaliza correo', async () => {
+    api.post.mockResolvedValue({
+      data: { usuario }
     })
-    expect(obtenerSesion()).not.toHaveProperty('contrasena')
+
+    const r = await registrarUsuario(datos)
+
+    expect(r.ok).toBe(true)
+    expect(r.usuario.correo).toBe('ana@correo.cl')
+    expect(api.post).toHaveBeenCalledWith(
+      '/auth/registro',
+      expect.objectContaining({ correo: 'ana@correo.cl' })
+    )
   })
 
-  it('rechaza credenciales inválidas y permite cerrar sesión', () => {
-    registrarUsuario(usuario)
+  it('rechaza correo duplicado', async () => {
+    api.post.mockRejectedValue({
+      response: {
+        status: 409,
+        data: { mensaje: 'Ya existe el correo' },
+      },
+    })
 
-    expect(iniciarSesion('ana@correo.cl', 'incorrecta').ok).toBe(false)
-    iniciarSesion('ana@correo.cl', 'segura123')
+    const r = await registrarUsuario(datos)
+    expect(r.ok).toBe(false)
+    expect(r.mensaje).toContain('Ya existe')
+  })
+
+  it('consulta usuarios desde la API', async () => {
+    api.get.mockResolvedValue({ data: [usuario] })
+
+    const r = await listarUsuarios()
+
+    expect(api.get).toHaveBeenCalledWith('/usuarios')
+    expect(r).toEqual([usuario])
+    expect(r[0]).not.toHaveProperty('contrasena')
+  })
+
+  it('inicia sesion y conserva el JWT', async () => {
+    const token = tokenValido()
+    api.post.mockResolvedValue({
+      data: { token, usuario }
+    })
+
+    const r = await iniciarSesion(
+      usuario.correo, 'segura123'
+    )
+
+    expect(r.ok).toBe(true)
+    expect(obtenerSesion()).toEqual(usuario)
+    expect(localStorage.getItem('happyPawsToken')).toBe(token)
+  })
+
+  it('rechaza credenciales y permite cerrar sesion', async () => {
+    api.post.mockRejectedValueOnce({
+      response: {
+        status: 401,
+        data: { mensaje: 'Credenciales incorrectas' },
+      },
+    })
+
+    const r = await iniciarSesion(usuario.correo, 'incorrecta')
+    expect(r.ok).toBe(false)
+
+    api.post.mockResolvedValue({
+      data: { token: tokenValido(), usuario }
+    })
+
+    await iniciarSesion(usuario.correo, 'segura123')
     cerrarSesion()
 
     expect(obtenerSesion()).toBeNull()
+    expect(localStorage.getItem('happyPawsToken')).toBeNull()
+  })
+
+  it('revalida el usuario y actualiza su rol', async () => {
+    const actualizado = { ...usuario, rol: 'recepcionista' }
+
+    localStorage.setItem('happyPawsToken', tokenValido())
+    api.get.mockResolvedValue({
+      data: { usuario: actualizado }
+    })
+
+    expect(await validarSesionRemota()).toEqual(actualizado)
+    expect(api.get).toHaveBeenCalledWith('/auth/me')
+    expect(obtenerSesion()).toEqual(actualizado)
   })
 })

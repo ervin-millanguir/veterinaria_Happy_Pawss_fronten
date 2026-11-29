@@ -8,14 +8,16 @@ export default function SolicitarCita() {
   const navegar = useNavigate()
   const [searchParams] = useSearchParams()
   const [errorGuardado, setErrorGuardado] = useState('')
+  const [guardando, setGuardando] = useState(false)
 
-  function guardarSolicitud(solicitud) {
+  async function guardarSolicitud(solicitud) {
+    if (guardando) return
+    setGuardando(true); setErrorGuardado('')
     try {
-      crearCita(solicitud)
-      navegar('/cita-resultado')
-    } catch {
-      setErrorGuardado('No se pudo guardar la solicitud. Inténtalo nuevamente.')
-    }
+      const cita = await crearCita(solicitud)
+      navegar(`/cita-resultado?id=${cita.id}`)
+    } catch (e) { setErrorGuardado(e.response?.data?.mensaje || 'No se pudo guardar la solicitud. Inténtalo nuevamente.') }
+    finally { setGuardando(false) }
   }
 
   return (
@@ -33,6 +35,7 @@ export default function SolicitarCita() {
           )}
           <FormularioSolicitudCita
             onSolicitar={guardarSolicitud}
+            guardando={guardando}
             servicioInicial={searchParams.get('servicio') || ''}
           />
         </div>

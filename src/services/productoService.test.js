@@ -1,71 +1,15 @@
-import { beforeEach, describe, expect, it } from 'vitest'
-import {
-  actualizarProducto,
-  crearProducto,
-  eliminarProducto,
-  listarProductos,
-  obtenerProducto,
-} from './productoService'
-
-const producto = {
-  nombre: 'Juguete de prueba',
-  categoria: 'Juguetes',
-  principioActivo: '',
-  presentacion: 'Unidad',
-  especie: 'Perro',
-  stock: 3,
-  precio: 4990,
-}
-
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import api from './api'
+import { listarProductos, obtenerProducto, crearProducto, actualizarProducto, eliminarProducto } from './productoService'
+vi.mock('./api', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() } }))
+const fila = { id: 5, nombre: 'Prueba', precio: 1500, stock: 2, categoria: 'Consultas', especie: 'Perro', presentacion: 'Unidad', duracion: '30 min', codigo: 'TEST', observaciones: 'Prueba' }
 describe('productoService', () => {
-  beforeEach(() => {
-    localStorage.clear()
-  })
-
-  it('lista los productos iniciales y encuentra uno por id', () => {
-    const productos = listarProductos()
-
-    expect(productos.length).toBeGreaterThan(0)
-    expect(obtenerProducto(productos[0].id)).toEqual(productos[0])
-  })
-
-  it('crea un producto con un id nuevo', () => {
-    const creado = crearProducto(producto)
-
-    expect(creado).toMatchObject(producto)
-    expect(creado.id).toEqual(expect.any(Number))
-    expect(obtenerProducto(creado.id)).toEqual(creado)
-  })
-
-  it('actualiza solo el producto solicitado', () => {
-    const creado = crearProducto(producto)
-    const actualizado = actualizarProducto(creado.id, { stock: 8 })
-
-    expect(actualizado).toMatchObject({ ...producto, id: creado.id, stock: 8 })
-    expect(obtenerProducto(creado.id).precio).toBe(producto.precio)
-  })
-
-  it('elimina el producto solicitado', () => {
-    const creado = crearProducto(producto)
-
-    eliminarProducto(creado.id)
-
-    expect(obtenerProducto(creado.id)).toBeNull()
-  })
-
-  it('devuelve null cuando busca un producto inexistente', () => {
-    expect(obtenerProducto(999999)).toBeNull()
-  })
-
-  it('devuelve null cuando actualiza un producto inexistente', () => {
-    expect(actualizarProducto(999999, { stock: 8 })).toBeNull()
-  })
-
-  it('mantiene los productos existentes al eliminar un id inexistente', () => {
-    const productosIniciales = listarProductos()
-
-    eliminarProducto(999999)
-
-    expect(listarProductos()).toEqual(productosIniciales)
-  })
+  beforeEach(() => vi.resetAllMocks())
+  it('lista desde API', async () => { api.get.mockResolvedValue({ data: [fila] }); expect(await listarProductos()).toEqual([fila]); expect(api.get).toHaveBeenCalledWith('/productos') })
+  it('consulta por ID', async () => { api.get.mockResolvedValue({ data: fila }); expect(await obtenerProducto(5)).toEqual(fila); expect(api.get).toHaveBeenCalledWith('/productos/5') })
+  it('crea en API', async () => { api.post.mockResolvedValue({ data: fila }); expect(await crearProducto(fila)).toEqual(fila); expect(api.post).toHaveBeenCalledWith('/productos', expect.objectContaining({nombre: fila.nombre, categoria: fila.categoria})) })
+  it('actualiza en API', async () => { api.put.mockResolvedValue({ data: { ...fila, precio: 2000 } }); expect((await actualizarProducto(5, {precio: 2000})).precio).toBe(2000); expect(api.put).toHaveBeenCalledWith('/productos/5', {precio: 2000}) })
+  it('elimina en API', async () => { api.delete.mockResolvedValue({ data: {} }); await eliminarProducto(5); expect(api.delete).toHaveBeenCalledWith('/productos/5') })
+  it('distingue 404 de fallo de red', async () => { api.get.mockRejectedValueOnce({ response: { status: 404 } }); expect(await obtenerProducto(5)).toBeNull(); api.get.mockRejectedValueOnce(new Error('red')); await expect(obtenerProducto(5)).rejects.toThrow('red') })
+  it('propaga rechazo del servidor', async () => { api.post.mockRejectedValue(new Error('403')); await expect(crearProducto(fila)).rejects.toThrow('403') })
 })

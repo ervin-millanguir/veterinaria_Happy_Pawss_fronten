@@ -27,6 +27,8 @@ export async function registrarUsuario(datos) {
   try {
     const respuesta = await api.post('/auth/registro', {
       nombre: datos.nombre, apellido:datos.apellido,
+      rut: datos.rut?.trim().replace(/\./g, '').replace(/^(\d{7,8})([\dKk])$/, '$1-$2').toUpperCase(),
+      telefono: datos.telefono?.replace(/\s/g, ''),
       correo: datos.correo.trim().toLowerCase(), contrasena: datos.contrasena
     })
     return { ok:true, usuario:respuesta.data.usuario, mensaje:respuesta.data.mensaje }
@@ -43,7 +45,9 @@ export async function iniciarSesion(correo, contrasena) {
   } catch (error) { return {ok:false,mensaje:error.response?.data?.mensaje || 'No se pudo iniciar sesión'} }
 }
 export async function validarSesionRemota() {
+  const token = localStorage.getItem(TOKEN)
   const respuesta = await api.get('/auth/me')
+  if (!token || localStorage.getItem(TOKEN) !== token) throw new Error('Sesion modificada')
   localStorage.setItem(USUARIO, JSON.stringify(respuesta.data.usuario))
   return respuesta.data.usuario
 }

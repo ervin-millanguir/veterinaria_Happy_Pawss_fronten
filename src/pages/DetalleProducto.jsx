@@ -10,9 +10,10 @@ const formatoPrecio = new Intl.NumberFormat('es-CL', {
 
 export default function DetalleProducto() {
   const { id } = useParams()
-  const { productos } = useProductos()
+  const { productos, cargando, error } = useProductos()
   const producto = productos.find((item) => String(item.id) === String(id))
 
+  if (cargando || error) return <p className="p-4" role="status">{error || "Cargando producto..."}</p>
   if (!producto) {
     return (
       <section className="container py-5 text-center">

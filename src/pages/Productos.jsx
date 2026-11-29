@@ -5,11 +5,13 @@ import ListaProductos from '../components/organisms/ListaProductos'
 import { useProductos } from '../context/useProductos'
 
 export default function Productos({ modoAdministracion = false }) {
-  const { productos, crear, actualizar, eliminar } = useProductos()
+  const { productos, crear, actualizar, eliminar, cargando, error } = useProductos()
   const [searchParams, setSearchParams] = useSearchParams()
   const { nombre, texto } = useParams()
   const [productoEditado, setProductoEditado] = useState(null)
   const [confirmacion, setConfirmacion] = useState(null)
+  const [errorAccion, setErrorAccion] = useState('')
+  const [guardando, setGuardando] = useState(false)
   const textoBuscado = texto || searchParams.get('buscar') || ''
   const categoriaSeleccionada = nombre || searchParams.get('categoria') || ''
 
@@ -50,15 +52,6 @@ export default function Productos({ modoAdministracion = false }) {
     })
   }
 
-  function confirmarAccion() {
-    if (confirmacion.tipo === 'editar') {
-      actualizar(confirmacion.id, confirmacion.datos)
-      setProductoEditado(null)
-    } else {
-      crear(confirmacion.datos)
-    }
-    setConfirmacion(null)
-  }
 
   function cancelarAccion() {
     setConfirmacion(null)
@@ -85,14 +78,16 @@ export default function Productos({ modoAdministracion = false }) {
     return '¿Deseas agregar este artículo al catálogo?'
   }
 
-  function confirmar() {
-    if (confirmacion.tipo === 'eliminar') {
-      eliminar(confirmacion.id)
+  async function confirmar() {
+    if (guardando) return
+    setGuardando(true); setErrorAccion('')
+    try {
+      if (confirmacion.tipo === 'eliminar') await eliminar(confirmacion.id)
+      else if (confirmacion.tipo === 'editar') { await actualizar(confirmacion.id, confirmacion.datos); setProductoEditado(null) }
+      else await crear(confirmacion.datos)
       setConfirmacion(null)
-      return
-    }
-
-    confirmarAccion()
+    } catch (e) { setErrorAccion(e.response?.data?.mensaje || 'No se pudo guardar el cambio') }
+    finally { setGuardando(false) }
   }
 
   function cancelarEdicion() {
@@ -111,6 +106,9 @@ export default function Productos({ modoAdministracion = false }) {
           : 'Busca por nombre, principio activo, especie o categoría.'}
       </p>
 
+      {cargando && <p role="status">Cargando datos...</p>}
+      {error && <div className="alert alert-danger" role="alert">{error}</div>}
+      {errorAccion && <div className="alert alert-danger" role="alert">{errorAccion}</div>}
       {modoAdministracion && (
         <>
           <FormularioProducto
@@ -129,7 +127,7 @@ export default function Productos({ modoAdministracion = false }) {
                 <button
                   type="button"
                   className="btn btn-success"
-                  onClick={confirmar}
+                  onClick={confirmar} disabled={guardando}
                 >
                   Sí, confirmar
                 </button>

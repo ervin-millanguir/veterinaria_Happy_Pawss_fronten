@@ -109,7 +109,7 @@ export default function App() {
       <Route
         path="/solicitar-cita"
         element={
-          <RutaProtegida>
+          <RutaProtegida rolesPermitidos={['dueno_mascota']}>
             <PlantillaPublica>
               <SolicitarCita />
             </PlantillaPublica>
@@ -120,7 +120,7 @@ export default function App() {
       <Route
         path="/cita-resultado"
         element={
-          <RutaProtegida>
+          <RutaProtegida rolesPermitidos={['dueno_mascota']}>
             <PlantillaPublica>
               <CitaResultado />
             </PlantillaPublica>
@@ -131,7 +131,7 @@ export default function App() {
       <Route
         path="/mis-citas"
         element={
-          <RutaProtegida>
+          <RutaProtegida rolesPermitidos={['dueno_mascota']}>
             <PlantillaPublica>
               <MisCitas />
             </PlantillaPublica>
@@ -174,7 +174,7 @@ export default function App() {
       <Route
         path="/admin/citas"
         element={
-          <RutaProtegida rolesPermitidos={['administrador']}>
+          <RutaProtegida rolesPermitidos={['administrador','recepcionista']}>
             <AdminCitas />
           </RutaProtegida>
         }

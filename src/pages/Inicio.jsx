@@ -3,7 +3,7 @@ import { useProductos } from '../context/useProductos'
 import TarjetaProducto from '../components/molecules/TarjetaProducto'
 
 export default function Inicio() {
-  const { productos } = useProductos()
+  const { productos, cargando, error } = useProductos()
   const productosDestacados = productos.slice(0, 3)
 
   return (
@@ -48,6 +48,8 @@ export default function Inicio() {
           </Link>
         </div>
 
+        {cargando && <p role="status">Cargando datos...</p>}
+      {error && <div className="alert alert-danger" role="alert">{error}</div>}
         <div className="row g-4">
           {productosDestacados.map((producto) => (
             <div className="col-12 col-md-6 col-lg-4" key={producto.id}>

@@ -1,15 +1,18 @@
+import useListaRemota from '../context/useListaRemota'
 
 import { Link, useParams } from 'react-router-dom'
-import { serviciosIniciales } from '../utils/adaptarCatalogo'
+import { listarServicios } from '../services/servicioService'
 import { emojiServicio } from '../utils/iconosCatalogo'
 
 export default function DetalleServicio() {
   const { id } = useParams()
+  const { datos: servicios, cargando, error } = useListaRemota(listarServicios)
 
-  const servicio = serviciosIniciales.find(
+  const servicio = servicios.find(
     (item) => String(item.id) === String(id)
   )
 
+  if (cargando || error) return <p className="p-4" role="status">{error || "Cargando servicio..."}</p>
   if (!servicio) {
     return (
       <main className="container py-5 text-center">

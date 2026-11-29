@@ -1,5 +1,5 @@
 
-export default function TablaCitas({ citas = [], onCambiarEstado }) {
+export default function TablaCitas({ citas = [], onCambiarEstado, guardando = false }) {
   if (citas.length === 0) {
     return <div className="alert alert-info">No hay citas registradas.</div>
   }
@@ -30,14 +30,14 @@ export default function TablaCitas({ citas = [], onCambiarEstado }) {
                   className="form-select form-select-sm"
                   aria-label={`Cambiar estado de ${cita.nombreMascota}`}
                   value={cita.estado}
+                  disabled={guardando}
                   onChange={(event) =>
                     onCambiarEstado?.(cita.id, event.target.value)
                   }
                 >
                   <option value="Pendiente">Pendiente</option>
                   <option value="Confirmada">Confirmada</option>
-                  <option value="No agendada">No agendada</option>
-                  <option value="Completada">Completada</option>
+                  <option value="Atendida">Atendida</option>
                   <option value="Cancelada">Cancelada</option>
                 </select>
               </td>

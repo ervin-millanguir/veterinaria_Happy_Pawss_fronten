@@ -1,11 +1,13 @@
+import useListaRemota from '../context/useListaRemota'
 
 import { Link } from 'react-router-dom'
-import { serviciosIniciales } from '../utils/adaptarCatalogo'
+import { listarServicios } from '../services/servicioService'
 
 export default function Categorias() {
+  const { datos: servicios, cargando, error } = useListaRemota(listarServicios)
   const categorias = [
     ...new Set(
-      serviciosIniciales
+      servicios
         .map((servicio) => servicio.categoria)
         .filter(Boolean)
     ),
@@ -20,6 +22,8 @@ export default function Categorias() {
         </p>
       </div>
 
+      {cargando && <p role="status">Cargando datos...</p>}
+      {error && <div className="alert alert-danger" role="alert">{error}</div>}
       {categorias.length === 0 ? (
         <div className="alert alert-info text-center">
           No hay categorías disponibles.
@@ -27,7 +31,7 @@ export default function Categorias() {
       ) : (
         <div className="row g-4">
           {categorias.map((categoria) => {
-            const cantidad = serviciosIniciales.filter(
+            const cantidad = servicios.filter(
               (servicio) => servicio.categoria === categoria
             ).length
 

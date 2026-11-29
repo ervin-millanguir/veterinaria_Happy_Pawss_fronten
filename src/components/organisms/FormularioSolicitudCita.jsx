@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
-import { serviciosIniciales } from '../../utils/adaptarCatalogo'
+import { listarServicios } from '../../services/servicioService'
+import useListaRemota from '../../context/useListaRemota'
 
 const datosIniciales = {
   servicioId: '',
@@ -23,6 +24,7 @@ function obtenerFechaMinima() {
 export default function FormularioSolicitudCita({
   onSolicitar,
   servicioInicial = '',
+  guardando = false,
 }) {
   const [datos, setDatos] = useState({
     ...datosIniciales,
@@ -30,6 +32,7 @@ export default function FormularioSolicitudCita({
   })
 
   const [errores, setErrores] = useState({})
+  const { datos: servicios, cargando, error } = useListaRemota(listarServicios)
 
   function manejarCambio(event) {
     const { name, value } = event.target
@@ -48,7 +51,7 @@ export default function FormularioSolicitudCita({
   function validar() {
     const nuevosErrores = {}
 
-    if (!datos.servicioId) {
+    if (!servicios.some(s => String(s.id) === datos.servicioId)) {
       nuevosErrores.servicioId = 'Selecciona un servicio.'
     }
 
@@ -87,7 +90,7 @@ export default function FormularioSolicitudCita({
       return
     }
 
-    const servicio = serviciosIniciales.find(
+    const servicio = servicios.find(
       (item) => String(item.id) === datos.servicioId
     )
 
@@ -111,6 +114,8 @@ export default function FormularioSolicitudCita({
   return (
     <form className="card card-body shadow-sm" onSubmit={manejarEnvio}>
       <h2 className="h4 mb-4">Datos de la cita</h2>
+      {cargando && <p role="status">Cargando datos...</p>}
+      {error && <div className="alert alert-danger" role="alert">{error}</div>}
 
       {errores.general && (
         <div className="alert alert-danger" role="alert">
@@ -130,7 +135,7 @@ export default function FormularioSolicitudCita({
         required
       >
         <option value="">Selecciona un servicio</option>
-        {serviciosIniciales.map((servicio) => (
+        {servicios.map((servicio) => (
           <option key={servicio.id} value={servicio.id}>
             {servicio.nombre}
           </option>
@@ -235,7 +240,7 @@ export default function FormularioSolicitudCita({
         <div className="invalid-feedback">{errores.motivo}</div>
       )}
 
-      <button type="submit" className="btn btn-success mt-4">
+      <button type="submit" className="btn btn-success mt-4" disabled={guardando || cargando || !!error}>
         Solicitar cita
       </button>
     </form>

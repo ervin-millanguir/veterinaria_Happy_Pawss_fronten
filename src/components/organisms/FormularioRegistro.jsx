@@ -75,7 +75,7 @@ export default function FormularioRegistro() {
     setEnviado(false)
   }
 
-  function manejarEnvio(event) {
+  async function manejarEnvio(event) {
     event.preventDefault()
 
     const nuevosErrores = {}
@@ -113,9 +113,9 @@ export default function FormularioRegistro() {
 
     const datosUsuario = { ...datos }
     delete datosUsuario.confirmarContrasena
-    const resultado = registrar(datosUsuario)
+    const resultado = await registrar(datosUsuario)
     if (!resultado.ok) {
-      setErrores({ correo: resultado.mensaje })
+      setErrores({ correo: resultado.mensaje || 'No se pudo completar el registro.' })
       return
     }
 

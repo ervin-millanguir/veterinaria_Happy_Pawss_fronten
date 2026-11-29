@@ -200,3 +200,22 @@ All files             |    97.5 |    77.89 |   96.36 |   97.32 |
 ## EP3: JWT, rutas y administración de usuarios
 
 Se incorporó una integración React ↔ API Node/Express de Happy Paws. Ver [`INTEGRACION_EP3.md`](INTEGRACION_EP3.md) para instalarla y conocer las limitaciones actuales (citas y catálogo no conectados íntegramente a la base).
+
+
+## Guía 20 — Integración React, Axios y AWS
+
+- Integración real con Express y Amazon RDS.
+- Autenticación JWT y control de acceso por roles.
+- Productos, servicios y citas mediante API REST v1.
+- Revalidación de sesiones.
+- Corrección del registro de clientes.
+- 34 pruebas automatizadas aprobadas.
+- 9 comprobaciones funcionales exitosas.
+- Despliegue mediante Nginx en AWS EC2.
+
+### Documentación y evidencias
+
+- [Documento de integración](docs/guia20-integracion-aws.md)
+- [Evidencias visuales](evidencias/guia20/)
+- [Pruebas frontend](evidencias/guia20/pruebas-frontend.txt)
+- [Configuración Nginx](deploy/nginx-happy-paws.conf)

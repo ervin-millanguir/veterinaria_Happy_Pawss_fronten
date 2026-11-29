@@ -1,10 +1,11 @@
 
 import { Link } from 'react-router-dom'
 import ListaMisCitas from '../components/organisms/ListaMisCitas'
-import { listarCitas } from '../services/citaService'
+import { listarMisCitas } from '../services/citaService'
+import useListaRemota from '../context/useListaRemota'
 
 export default function MisCitas() {
-  const citas = listarCitas()
+  const { datos: citas, cargando, error } = useListaRemota(listarMisCitas)
 
   return (
     <section className="container py-4">
@@ -12,7 +13,7 @@ export default function MisCitas() {
         <div>
           <h1 className="text-success">Mis citas</h1>
           <p className="text-muted mb-0">
-            Revisa las solicitudes de atención veterinaria registradas en este navegador.
+            Revisa las solicitudes de atención veterinaria registradas en tu cuenta.
           </p>
         </div>
         <Link to="/solicitar-cita" className="btn btn-success">
@@ -20,7 +21,9 @@ export default function MisCitas() {
         </Link>
       </div>
 
-      <ListaMisCitas citas={citas} />
+      {cargando && <p role="status">Cargando datos...</p>}
+      {error && <div className="alert alert-danger" role="alert">{error}</div>}
+      {!cargando && !error && <ListaMisCitas citas={citas} />}
     </section>
   )
 }
