@@ -1,0 +1,17 @@
+Extracto de salida de terminal aportada el 29-11-2026 (UTC):
+=== VALIDAR NGINX ===
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+=== ESTADO DEL SERVICIO ===
+active
+enabled
+=== PROPIETARIO DEL PUERTO ===
+LISTEN 0 511 127.0.0.1:5173 0.0.0.0:* users:(("nginx",pid=8358,fd=5),("nginx",pid=8357,fd=5),("nginx",pid=8356,fd=5))
+=== VERIFICAR FRONTEND ===
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Sun, 29 Nov 2026 19:18:29 GMT
+Content-Type: text/html
+Content-Length: 460
+=== VERIFICAR API ===
+{"status":"ok","servicio":"happy-paws"}

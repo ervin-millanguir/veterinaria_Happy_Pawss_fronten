@@ -1,3 +1,4 @@
+import useListaRemota from '../context/useListaRemota'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PlantillaAdmin from '../components/templates/PlantillaAdmin'
@@ -37,8 +38,8 @@ export default function AdminDashboard() {
   const { productos } = useProductos()
   const [usuarios, setUsuarios] = useState([])
   const [errorUsuarios, setErrorUsuarios] = useState('')
-  const citas = listarCitas()
-  const servicios = listarServicios()
+  const { datos: citas, error: errorCitas } = useListaRemota(listarCitas)
+  const { datos: servicios, error: errorServicios } = useListaRemota(listarServicios)
 
   useEffect(() => {
     async function cargarUsuarios() {
@@ -76,6 +77,7 @@ export default function AdminDashboard() {
         </div>
       </div>
 
+      {(errorCitas || errorServicios) && <div className="alert alert-danger">{errorCitas || errorServicios}</div>}
       {errorUsuarios && (
         <div className="alert alert-danger" role="alert">
           {errorUsuarios}

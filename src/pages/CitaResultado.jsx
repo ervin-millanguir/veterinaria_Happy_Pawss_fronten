@@ -1,9 +1,21 @@
 
-import { Link } from 'react-router-dom'
-import { obtenerUltimaCita } from '../services/citaService'
+import { Link, useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { obtenerCita } from '../services/citaService'
 
 export default function CitaResultado() {
-  const cita = obtenerUltimaCita()
+  const [params] = useSearchParams()
+  const id = params.get('id')
+  const [cita, setCita] = useState(null)
+  const [error, setError] = useState('')
+  const [cargando, setCargando] = useState(Boolean(id))
+  useEffect(() => {
+    let activo = true
+    setCita(null); setError(''); setCargando(Boolean(id))
+    if (id) obtenerCita(id).then(c => { if (activo) setCita(c) }).catch(e => { if (activo) setError(e.response?.data?.mensaje || 'No se pudo consultar la cita') }).finally(() => { if (activo) setCargando(false) })
+    return () => { activo = false }
+  }, [id])
+  if (cargando || error) return <p className="p-4" role="status">{error || 'Cargando cita...'}</p>
 
   return (
     <section className="container py-5">

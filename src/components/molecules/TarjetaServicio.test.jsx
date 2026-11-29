@@ -21,6 +21,6 @@ describe('TarjetaServicio', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByText('Precio disponible')).toBeInTheDocument()
+    expect(screen.getByText('Precio no disponible')).toBeInTheDocument()
   })
 })

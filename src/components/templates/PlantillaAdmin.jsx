@@ -1,6 +1,8 @@
+import useAuth from '../../context/useAuth'
 import { NavLink, Link } from 'react-router-dom'
 
 export default function PlantillaAdmin({ children }) {
+  const { esAdministrador } = useAuth()
   const enlaces = [
     { to: '/admin', texto: 'Dashboard', exacto: true },
     { to: '/admin/usuarios', texto: 'Usuarios' },
@@ -13,12 +15,12 @@ export default function PlantillaAdmin({ children }) {
     <div className="min-vh-100 d-flex flex-column bg-light">
       <header className="bg-dark text-white py-3">
         <div className="container d-flex flex-wrap justify-content-between align-items-center gap-3">
-          <Link to="/admin" className="text-white text-decoration-none fw-bold fs-4">
+          <Link to={esAdministrador ? "/admin" : "/admin/citas"} className="text-white text-decoration-none fw-bold fs-4">
             HAPPY PAWS | Administración
           </Link>
 
           <nav className="d-flex flex-wrap gap-3" aria-label="Administración">
-            {enlaces.map((enlace) => (
+            {enlaces.filter(e => esAdministrador || e.to === '/admin/citas').map((enlace) => (
               <NavLink
                 key={enlace.to}
                 to={enlace.to}

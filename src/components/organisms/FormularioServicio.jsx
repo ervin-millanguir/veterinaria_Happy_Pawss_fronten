@@ -25,6 +25,7 @@ export default function FormularioServicio({
   servicioEditado,
   onGuardar,
   onCancelar,
+  guardando = false,
 }) {
   const [datos, setDatos] = useState(() => datosDesdeServicio(servicioEditado))
 
@@ -32,16 +33,15 @@ export default function FormularioServicio({
     setDatos({ ...datos, [event.target.name]: event.target.value })
   }
 
-  function enviar(event) {
+  async function enviar(event) {
     event.preventDefault()
 
-    onGuardar({
+    const ok = await onGuardar({
       ...datos,
-      id: servicioEditado?.id ?? Date.now(),
       precio: Number(datos.precio),
     })
 
-    if (!servicioEditado) setDatos(inicial)
+    if (ok && !servicioEditado) setDatos(inicial)
   }
 
   return (
@@ -140,7 +140,7 @@ export default function FormularioServicio({
       </div>
 
       <div className="d-flex gap-2 mt-3">
-        <button className="btn btn-success" type="submit">
+        <button className="btn btn-success" type="submit" disabled={guardando}>
           {servicioEditado ? 'Guardar cambios' : 'Crear servicio'}
         </button>
         {servicioEditado && (

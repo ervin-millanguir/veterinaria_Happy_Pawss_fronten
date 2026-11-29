@@ -1,12 +1,12 @@
+import useListaRemota from '../context/useListaRemota'
 
 import { Link, useSearchParams } from 'react-router-dom'
-import { useState } from 'react'
 import { listarServicios } from '../services/servicioService'
 import ListaServicios from '../components/organisms/ListaServicios'
 
 export default function Servicios() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const [servicios] = useState(() => listarServicios())
+  const { datos: servicios, cargando, error } = useListaRemota(listarServicios)
   const categoriaSeleccionada = searchParams.get('categoria') || ''
 
   const categorias = [
@@ -35,6 +35,8 @@ export default function Servicios() {
 
   return (
     <section className="servicios-page">
+      {cargando && <p role="status">Cargando datos...</p>}
+      {error && <div className="alert alert-danger" role="alert">{error}</div>}
       <div className="servicios-hero rounded-4 p-4 p-md-5 mb-4">
         <div className="row align-items-center g-4">
           <div className="col-12 col-lg-8">
