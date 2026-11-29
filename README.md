@@ -250,3 +250,13 @@ Se incorporó una integración React ↔ API Node/Express de Happy Paws. Ver [`I
 - Spring Boot: 5 pruebas Java y 35 pruebas REST aprobadas.
 
 Total acumulado durante el desarrollo: 109 pruebas aprobadas.
+
+## Mejoras de cierre EP3
+
+- Espera de revalidacion JWT antes de mostrar rutas protegidas.
+- Catalogo accesible mediante autenticacion.
+- Reprogramacion de citas para personal autorizado.
+- 38 pruebas automatizadas aprobadas.
+- 12 archivos de pruebas ejecutados correctamente.
+- Compilacion de produccion Vite exitosa.
+- Integracion con Spring Boot mediante HTTPS.

@@ -9,7 +9,7 @@ export default function Login() {
   const [error, setError] = useState('')
   const [cargando, setCargando] = useState(false)
 
-  const { iniciarSesion, estaAutenticado } = useAuth()
+  const { iniciarSesion, estaAutenticado, verificandoSesion, errorValidacion, revalidar, cerrarSesion } = useAuth()
   const navegar = useNavigate()
   const location = useLocation()
 
@@ -46,6 +46,8 @@ export default function Login() {
     }
   }
 
+  if (verificandoSesion) return <main className="container py-5" role="status">Verificando sesión...</main>
+  if (errorValidacion) return <main className="container py-5"><div className="alert alert-warning" role="alert">{errorValidacion}</div><button className="btn btn-success me-2" onClick={() => revalidar()}>Reintentar</button><button className="btn btn-outline-secondary" onClick={cerrarSesion}>Usar otra cuenta</button></main>
   if (estaAutenticado) return <Navigate to='/inicio' replace />
 
   return (

@@ -10,11 +10,11 @@ import AuthProvider from './context/AuthProvider'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <ProductosProvider>
-        <AuthProvider>
+      <AuthProvider>
+        <ProductosProvider>
           <App />
-        </AuthProvider>
-      </ProductosProvider>
+        </ProductosProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )
