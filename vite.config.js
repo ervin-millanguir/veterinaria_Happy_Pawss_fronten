@@ -7,6 +7,7 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     proxy: {
+      '/api/v1/clinica': { target: 'http://127.0.0.1:8082', changeOrigin: true },
       '/api': {
         target: 'http://127.0.0.1:3001',
         changeOrigin: true,

@@ -260,3 +260,14 @@ Total acumulado durante el desarrollo: 109 pruebas aprobadas.
 - 12 archivos de pruebas ejecutados correctamente.
 - Compilacion de produccion Vite exitosa.
 - Integracion con Spring Boot mediante HTTPS.
+
+## Modulo clinico y ubicacion
+
+- Registro y edicion de fichas de mascotas.
+- Historial de consultas y vacunacion.
+- Avisos de vacunacion y reportes administrativos.
+- Privacidad de fichas segun el usuario autenticado.
+- Mapa interactivo Leaflet con ubicacion referencial.
+- Integracion REST con dos microservicios Spring Boot.
+- 41 pruebas React aprobadas.
+- Aplicacion: https://35.175.2.192/

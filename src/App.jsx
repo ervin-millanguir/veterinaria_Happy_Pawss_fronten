@@ -21,6 +21,8 @@ import AdminDashboard from './pages/AdminDashboard'
 import PlantillaAdmin from './components/templates/PlantillaAdmin'
 import AdminUsuarios from './pages/AdminUsuarios'
 import MiCuenta from './pages/MiCuenta'
+import Clinica from './pages/Clinica'
+import Ubicacion from './pages/Ubicacion'
 
 export default function App() {
   return (
@@ -155,6 +157,8 @@ export default function App() {
         }
       />
 
+      <Route path="/clinica" element={<RutaProtegida><PlantillaPublica><Clinica /></PlantillaPublica></RutaProtegida>} />
+      <Route path="/ubicacion" element={<RutaProtegida><PlantillaPublica><Ubicacion /></PlantillaPublica></RutaProtegida>} />
       <Route path="/mi-cuenta" element={<RutaProtegida><PlantillaPublica><MiCuenta /></PlantillaPublica></RutaProtegida>} />
       <Route path="/admin/usuarios" element={<RutaProtegida rolesPermitidos={['administrador']}><AdminUsuarios /></RutaProtegida>} />
 

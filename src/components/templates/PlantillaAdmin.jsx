@@ -9,6 +9,7 @@ export default function PlantillaAdmin({ children }) {
     { to: '/admin/servicios', texto: 'Servicios' },
     { to: '/admin/productos', texto: 'Productos' },
     { to: '/admin/citas', texto: 'Citas' },
+    { to: '/clinica', texto: 'Fichas clínicas' },
   ]
 
   return (
@@ -20,7 +21,7 @@ export default function PlantillaAdmin({ children }) {
           </Link>
 
           <nav className="d-flex flex-wrap gap-3" aria-label="Administración">
-            {enlaces.filter(e => esAdministrador || e.to === '/admin/citas').map((enlace) => (
+            {enlaces.filter(e => esAdministrador || ['/admin/citas','/clinica'].includes(e.to)).map((enlace) => (
               <NavLink
                 key={enlace.to}
                 to={enlace.to}
