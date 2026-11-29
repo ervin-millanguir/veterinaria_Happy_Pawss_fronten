@@ -11,7 +11,9 @@ api.interceptors.request.use(config => {
 })
 api.interceptors.response.use(r => r, error => {
   const ruta = error.config?.url || ''
-  if (error.response?.status === 401 && !ruta.includes('/auth/login') && !ruta.includes('/auth/registro')) {
+  const tokenActual = localStorage.getItem('happyPawsToken')
+  const enviado = error.config?.headers?.Authorization
+  if (error.response?.status === 401 && tokenActual && enviado === `Bearer ${tokenActual}` && !ruta.includes('/auth/login') && !ruta.includes('/auth/registro')) {
     localStorage.removeItem('happyPawsToken')
     localStorage.removeItem('sesionActual')
     window.dispatchEvent(new Event('happy-paws-sesion-vencida'))

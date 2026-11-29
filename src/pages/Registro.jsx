@@ -3,7 +3,9 @@ import useAuth from '../context/useAuth'
 import FormularioRegistro from '../components/organisms/FormularioRegistro'
 
 export default function Registro() {
-  const { estaAutenticado } = useAuth()
+  const { estaAutenticado, verificandoSesion, errorValidacion } = useAuth()
+  if (verificandoSesion) return <main className="container py-5" role="status">Verificando sesión...</main>
+  if (errorValidacion) return <Navigate to='/login' replace />
   if (estaAutenticado) return <Navigate to='/inicio' replace />
   return (
     <main className="container py-5">

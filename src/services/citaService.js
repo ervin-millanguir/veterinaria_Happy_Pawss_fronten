@@ -7,3 +7,5 @@ export async function crearCita(datos) {
 }
 export async function actualizarEstadoCita(id, estado) { return (await api.patch(`/citas/${id}/estado`, { estado })).data }
 export async function obtenerCita(id) { return (await api.get(`/citas/${id}`)).data }
+
+export async function reagendarCita(id, fecha, hora) { return (await api.patch(`/citas/${id}/horario`, { fecha, hora })).data }

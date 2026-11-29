@@ -32,72 +32,88 @@ export default function App() {
       <Route
         path="/inicio"
         element={
-          <PlantillaPublica>
-            <Inicio />
-          </PlantillaPublica>
+          <RutaProtegida>
+            <PlantillaPublica>
+              <Inicio />
+            </PlantillaPublica>
+          </RutaProtegida>
         }
       />
 
       <Route
         path="/servicios"
         element={
-          <PlantillaPublica>
-            <Servicios />
-          </PlantillaPublica>
+          <RutaProtegida>
+            <PlantillaPublica>
+              <Servicios />
+            </PlantillaPublica>
+          </RutaProtegida>
         }
       />
 
       <Route
         path="/servicios/:id"
         element={
-          <PlantillaPublica>
-            <DetalleServicio />
-          </PlantillaPublica>
+          <RutaProtegida>
+            <PlantillaPublica>
+              <DetalleServicio />
+            </PlantillaPublica>
+          </RutaProtegida>
         }
       />
 
       <Route
         path="/categorias"
         element={
-          <PlantillaPublica>
-            <Categorias />
-          </PlantillaPublica>
+          <RutaProtegida>
+            <PlantillaPublica>
+              <Categorias />
+            </PlantillaPublica>
+          </RutaProtegida>
         }
       />
 
       <Route
         path="/productos"
         element={
-          <PlantillaPublica>
-            <Productos />
-          </PlantillaPublica>
+          <RutaProtegida>
+            <PlantillaPublica>
+              <Productos />
+            </PlantillaPublica>
+          </RutaProtegida>
         }
       />
 
       <Route
         path="/productos/:id"
         element={
-          <PlantillaPublica>
-            <DetalleProducto />
-          </PlantillaPublica>
+          <RutaProtegida>
+            <PlantillaPublica>
+              <DetalleProducto />
+            </PlantillaPublica>
+          </RutaProtegida>
         }
       />
 
       <Route
         path="/categoria/:nombre"
         element={
-          <PlantillaPublica>
-            <Productos />
-          </PlantillaPublica>
+          <RutaProtegida>
+            <PlantillaPublica>
+              <Productos />
+            </PlantillaPublica>
+          </RutaProtegida>
         }
       />
 
       <Route
         path="/buscar/:texto"
         element={
-          <PlantillaPublica>
-            <Productos />
-          </PlantillaPublica>
+          <RutaProtegida>
+            <PlantillaPublica>
+              <Productos />
+            </PlantillaPublica>
+          </RutaProtegida>
         }
       />
 

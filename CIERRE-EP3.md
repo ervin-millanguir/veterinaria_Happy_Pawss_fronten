@@ -1,0 +1,3 @@
+# Candidato de cierre EP3
+
+Rutas de negocio protegidas, espera de validación remota al recargar, reintento si la API no responde y carga de catálogo después de autenticar. Administración de citas incorpora reprogramación (PATCH /api/v1/citas/{id}/horario). Requiere el candidato Java correspondiente. No desplegar uno sin el otro. Validar npm ci, npm test, npm run build y roles en navegador. Pruebas nuevas: tres de revalidación y una de horario. No se afirma que estén aprobadas hasta ejecutarlas. No se incluye mapa, historial clínico ni microservicios. El menú responsive existente se debe comprobar manualmente a 360, 768 y 1280 px.
