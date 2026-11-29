@@ -9,6 +9,8 @@ const enlaces = [
   {ruta:'/productos',texto:'Productos'},
   {ruta:'/solicitar-cita',texto:'Solicitar cita',sesion:true,cliente:true},
   {ruta:'/mis-citas',texto:'Mis citas',sesion:true,cliente:true},
+  {ruta:'/clinica',texto:'Fichas',sesion:true},
+  {ruta:'/ubicacion',texto:'Ubicación',sesion:true},
   {ruta:'/mi-cuenta',texto:'Mi cuenta',sesion:true},
   {ruta:'/admin',texto:'Administración',admin:true},
   {ruta:'/admin/usuarios',texto:'Usuarios',admin:true},
@@ -19,12 +21,12 @@ export default function Navbar() {
   const {usuario,estaAutenticado,esAdministrador,cerrarSesion}=useAuth()
   const navegar=useNavigate()
   function salir() { cerrarSesion();setAbierto(false);navegar('/login',{replace:true}) }
-  return <nav className='navbar navbar-expand-xl navbar-happy-paws sticky-top' aria-label='Navegación principal'>
+  return <nav className='navbar navbar-expand-xxl navbar-happy-paws sticky-top' aria-label='Navegación principal'>
     <div className='container-fluid px-3 px-xl-4'>
       <Link to='/inicio' className='navbar-brand navbar-marca' onClick={()=>setAbierto(false)}><span className='brand-icon me-2'>🐾</span><span>HAPPY PAWS</span></Link>
       <button className='navbar-toggler navbar-toggler-happy' type='button' aria-label='Abrir o cerrar menú' aria-expanded={abierto} aria-controls='menu-principal' onClick={()=>setAbierto(!abierto)}><span className='navbar-toggler-icon'/></button>
       <div id='menu-principal' className={`collapse navbar-collapse${abierto?' show':''}`}>
-        <ul className='navbar-nav ms-xl-auto align-items-xl-center gap-1 py-3 py-xl-0'>
+        <ul className='navbar-nav ms-xxl-auto align-items-xxl-center gap-1 py-3 py-xxl-0'>
           {enlaces.filter(e=>(!e.sesion || estaAutenticado) && (!e.admin || esAdministrador) && (!e.cliente || normalizarRol(usuario?.rol) === 'dueno_mascota') && (!e.recepcion || (estaAutenticado && normalizarRol(usuario?.rol) === 'recepcionista'))).map(e=>
             <li className='nav-item' key={e.ruta}><NavLink className={({isActive})=>`nav-link navbar-enlace${isActive?' active':''}`} to={e.ruta} end onClick={()=>setAbierto(false)}>{e.texto}</NavLink></li>
           )}
