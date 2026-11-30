@@ -6,15 +6,18 @@ import './index.css'
 import App from './App'
 import ProductosProvider from './context/ProductosProvider'
 import AuthProvider from './context/AuthProvider'
+import TemaProvider from './context/TemaProvider'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <ProductosProvider>
-          <App />
-        </ProductosProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <TemaProvider>
+      <BrowserRouter>
+        <AuthProvider>
+          <ProductosProvider>
+            <App />
+          </ProductosProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </TemaProvider>
   </StrictMode>,
 )

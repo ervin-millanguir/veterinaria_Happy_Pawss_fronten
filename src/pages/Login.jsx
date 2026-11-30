@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import CampoFormulario from '../components/molecules/CampoFormulario'
 import Boton from '../components/atoms/Boton'
 import useAuth from '../context/useAuth'
+import PlantillaAcceso from '../components/templates/PlantillaAcceso'
 
 export default function Login() {
   const [datos, setDatos] = useState({ correo: '', contrasena: '' })
@@ -51,54 +52,15 @@ export default function Login() {
   if (estaAutenticado) return <Navigate to='/inicio' replace />
 
   return (
-    <main className="container py-5">
-      <div className="row justify-content-center">
-        <div className="col-12 col-md-7 col-lg-5">
-          <section className="card shadow-sm">
-            <div className="card-body p-4">
-              <header className="text-center mb-4">
-                <h1 className="text-success">Iniciar sesión</h1>
-                <p className="text-muted">
-                  Accede a tu cuenta de Happy Paws.
-                </p>
-              </header>
-
-              <form onSubmit={manejarEnvio}>
-                <CampoFormulario
-                  id="correo"
-                  etiqueta="Correo electrónico"
-                  tipo="email"
-                  valor={datos.correo}
-                  onChange={manejarCambio}
-                  placeholder="nombre@correo.cl"
-                />
-
-                <CampoFormulario
-                  id="contrasena"
-                  etiqueta="Contraseña"
-                  tipo="password"
-                  valor={datos.contrasena}
-                  onChange={manejarCambio}
-                />
-
-                <Boton tipo="submit" variante="success">
-                  {cargando ? 'Ingresando...' : 'Ingresar'}
-                </Boton>
-
-                {error && (
-                  <div className="alert alert-danger mt-3" role="alert">
-                    {error}
-                  </div>
-                )}
-              </form>
-
-              <p className="text-center mt-4 mb-0">
-                ¿No tienes una cuenta? <Link to="/registro">Regístrate</Link>
-              </p>
-            </div>
-          </section>
-        </div>
-      </div>
-    </main>
+    <PlantillaAcceso>
+      <header className="hp-auth-heading"><h1>¡Bienvenido de nuevo!</h1><p>Inicia sesión en tu cuenta de Happy Paws.</p></header>
+      <form onSubmit={manejarEnvio} className="hp-auth-form">
+        <CampoFormulario id="correo" etiqueta="Correo electrónico" tipo="email" valor={datos.correo} onChange={manejarCambio} placeholder="nombre@correo.cl" />
+        <CampoFormulario id="contrasena" etiqueta="Contraseña" tipo="password" valor={datos.contrasena} onChange={manejarCambio} />
+        <Boton tipo="submit" variante="success" disabled={cargando}>{cargando ? 'Ingresando...' : 'Ingresar'}</Boton>
+        {error && <div className="alert alert-danger mt-3" role="alert">{error}</div>}
+      </form>
+      <p className="text-center mt-4 mb-0">¿No tienes una cuenta? <Link to="/registro">Regístrate</Link></p>
+    </PlantillaAcceso>
   )
 }

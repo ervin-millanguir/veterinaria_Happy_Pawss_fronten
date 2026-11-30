@@ -2,6 +2,8 @@ import { normalizarRol } from '../../utils/roles'
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import useAuth from '../../context/useAuth'
+import Marca from '../atoms/Marca'
+import SelectorTema from '../atoms/SelectorTema'
 const enlaces = [
   {ruta:'/inicio',texto:'Inicio'},
   {ruta:'/servicios',texto:'Servicios'},
@@ -23,13 +25,14 @@ export default function Navbar() {
   function salir() { cerrarSesion();setAbierto(false);navegar('/login',{replace:true}) }
   return <nav className='navbar navbar-expand-xxl navbar-happy-paws sticky-top' aria-label='Navegación principal'>
     <div className='container-fluid px-3 px-xl-4'>
-      <Link to='/inicio' className='navbar-brand navbar-marca' onClick={()=>setAbierto(false)}><span className='brand-icon me-2'>🐾</span><span>HAPPY PAWS</span></Link>
+      <Link to='/inicio' className='navbar-brand navbar-marca' onClick={()=>setAbierto(false)}><Marca /></Link>
       <button className='navbar-toggler navbar-toggler-happy' type='button' aria-label='Abrir o cerrar menú' aria-expanded={abierto} aria-controls='menu-principal' onClick={()=>setAbierto(!abierto)}><span className='navbar-toggler-icon'/></button>
       <div id='menu-principal' className={`collapse navbar-collapse${abierto?' show':''}`}>
         <ul className='navbar-nav ms-xxl-auto align-items-xxl-center gap-1 py-3 py-xxl-0'>
           {enlaces.filter(e=>(!e.sesion || estaAutenticado) && (!e.admin || esAdministrador) && (!e.cliente || normalizarRol(usuario?.rol) === 'dueno_mascota') && (!e.recepcion || (estaAutenticado && normalizarRol(usuario?.rol) === 'recepcionista'))).map(e=>
             <li className='nav-item' key={e.ruta}><NavLink className={({isActive})=>`nav-link navbar-enlace${isActive?' active':''}`} to={e.ruta} end onClick={()=>setAbierto(false)}>{e.texto}</NavLink></li>
           )}
+          <li className='nav-item'><SelectorTema compacto /></li>
           {estaAutenticado ? <>
             <li className='nav-item ms-xl-2'><span className='navbar-saludo'>Hola, {usuario?.nombre} <span className='badge text-bg-secondary ms-1'>{usuario?.rol}</span></span></li>
             <li className='nav-item'><button type='button' className='btn navbar-btn-salir' onClick={salir}>Cerrar sesión</button></li>
