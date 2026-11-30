@@ -1,0 +1,3 @@
+export default function Marca() {
+  return <span className="hp-brand"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" fill="currentColor"><ellipse cx="10" cy="15" rx="5" ry="7" transform="rotate(-27 10 15)"/><ellipse cx="20" cy="9" rx="5" ry="7"/><ellipse cx="31" cy="10" rx="5" ry="7" transform="rotate(15 31 10)"/><ellipse cx="40" cy="19" rx="5" ry="7" transform="rotate(32 40 19)"/><path d="M24 19C17 19 6 30 9 37c3 8 11 4 15 2 5 2 13 6 16-2 3-7-9-18-16-18Z"/><path d="M24 34c-12-8-3-14 0-8 3-6 12 0 0 8Z" fill="var(--hp-brand-cutout, #fff)"/></svg><span><strong>Happy Paws</strong><small>PLATAFORMA VETERINARIA</small></span></span>
+}

@@ -35,11 +35,11 @@ React, Vite, Axios, Bootstrap, Leaflet, Spring Boot, Java 21, PostgreSQL, Docker
 
 ## Resultados
 
-- React: 41 pruebas aprobadas.
+- React: 46 pruebas aprobadas.
 - Spring Boot principal: 41 pruebas aprobadas.
 - Microservicio clinico: 21 pruebas aprobadas.
 - Express: 35 pruebas aprobadas.
-- Total: 138 pruebas aprobadas.
+- Total: 143 pruebas aprobadas.
 
 ## Proyecto academico
 
@@ -49,3 +49,14 @@ Integrantes:
 
 - Camilo Alegria Vargas.
 - Ervin Millanguir Ojeda.
+
+
+## Renovacion visual
+
+- Modo claro y oscuro con persistencia de preferencia.
+- Diseno renovado de inicio, login y registro.
+- Panel administrativo con estadisticas reales.
+- Fichas clinicas e historial renovados.
+- Fotografias optimizadas en formato WebP.
+- Atomic Design y Page Object Model en pruebas.
+- Sin modificaciones al backend.

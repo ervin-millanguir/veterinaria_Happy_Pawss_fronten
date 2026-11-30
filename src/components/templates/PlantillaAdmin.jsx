@@ -1,55 +1,22 @@
 import useAuth from '../../context/useAuth'
-import { NavLink, Link } from 'react-router-dom'
+import { NavLink, Link, useNavigate } from 'react-router-dom'
+import Marca from '../atoms/Marca'
+import SelectorTema from '../atoms/SelectorTema'
 
+const enlaces = [
+  {to:'/admin',texto:'Resumen',icono:'▦',exacto:true},
+  {to:'/admin/usuarios',texto:'Usuarios',icono:'♙'},
+  {to:'/admin/citas',texto:'Citas',icono:'▤'},
+  {to:'/admin/productos',texto:'Productos',icono:'▧'},
+  {to:'/admin/servicios',texto:'Servicios',icono:'✚'},
+  {to:'/clinica',texto:'Fichas clínicas',icono:'♡'},
+]
 export default function PlantillaAdmin({ children }) {
-  const { esAdministrador } = useAuth()
-  const enlaces = [
-    { to: '/admin', texto: 'Dashboard', exacto: true },
-    { to: '/admin/usuarios', texto: 'Usuarios' },
-    { to: '/admin/servicios', texto: 'Servicios' },
-    { to: '/admin/productos', texto: 'Productos' },
-    { to: '/admin/citas', texto: 'Citas' },
-    { to: '/clinica', texto: 'Fichas clínicas' },
-  ]
-
-  return (
-    <div className="min-vh-100 d-flex flex-column bg-light">
-      <header className="bg-dark text-white py-3">
-        <div className="container d-flex flex-wrap justify-content-between align-items-center gap-3">
-          <Link to={esAdministrador ? "/admin" : "/admin/citas"} className="text-white text-decoration-none fw-bold fs-4">
-            HAPPY PAWS | Administración
-          </Link>
-
-          <nav className="d-flex flex-wrap gap-3" aria-label="Administración">
-            {enlaces.filter(e => esAdministrador || ['/admin/citas','/clinica'].includes(e.to)).map((enlace) => (
-              <NavLink
-                key={enlace.to}
-                to={enlace.to}
-                className={({ isActive }) =>
-                  `text-decoration-none ${isActive ? 'text-warning fw-bold' : 'text-white'}`
-                }
-                end={enlace.exacto}
-              >
-                {enlace.texto}
-              </NavLink>
-            ))}
-
-            <Link to="/inicio" className="text-white text-decoration-none">
-              Volver al sitio
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="container py-4 flex-grow-1">
-        {children}
-      </main>
-
-      <footer className="bg-white border-top py-3">
-        <div className="container text-muted small">
-          Happy Paws · Panel de administración
-        </div>
-      </footer>
-    </div>
-  )
+  const { esAdministrador, usuario, cerrarSesion } = useAuth()
+  const navegar = useNavigate()
+  function salir(){cerrarSesion();navegar('/login',{replace:true})}
+  return <div className="hp-admin-shell">
+    <aside className="hp-sidebar"><Link to={esAdministrador?'/admin':'/admin/citas'} aria-label="Happy Paws administración"><Marca/></Link><span className="hp-sidebar-label">Administración</span><nav aria-label="Administración">{enlaces.filter(e=>esAdministrador||['/admin/citas','/clinica'].includes(e.to)).map(e=><NavLink key={e.to} to={e.to} end={e.exacto}><span aria-hidden="true">{e.icono}</span>{e.texto}</NavLink>)}<Link to="/inicio">← Volver al sitio</Link></nav></aside>
+    <div className="hp-admin-content"><header className="hp-admin-top"><SelectorTema compacto/><div className="d-flex flex-wrap align-items-center gap-2"><span>{usuario?.nombre || (esAdministrador?'Administrador':'Recepción')}</span><button type="button" className="btn btn-outline-danger btn-sm" onClick={salir}>Cerrar sesión</button></div></header><main className="hp-admin-main">{children}</main><footer className="hp-admin-footer">Happy Paws · Panel de administración</footer></div>
+  </div>
 }
