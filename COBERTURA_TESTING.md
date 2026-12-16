@@ -1,123 +1,51 @@
-# Documento de cobertura del testing
+# Documento de cobertura del testing — incremento de categorías EFT
 
-## 1. Objetivo
+Fecha de ejecución: 16-12-2026 (America/Santiago). Base publicada: frontend `135f10fccd13ff968502eee385e3682eccee3c44`, más los cambios de categorías entregados junto a este documento. Validación realizada en aislamiento; no demuestra un despliegue posterior en AWS.
 
-Este documento registra las pruebas automatizadas de Happy Paws y explica qué
-comportamientos se verifican, cómo se ejecuta la cobertura y qué límites tiene
-el conjunto actual de pruebas.
+## Herramientas y comandos
 
-## 2. Herramientas y versiones
-
-Las versiones corresponden a las dependencias declaradas en
-[`package.json`](./package.json):
-
-| Herramienta | Versión declarada | Uso |
-|---|---:|---|
-| Vitest | `^5.0.5` | Framework y runner de pruebas |
-| React Testing Library | `^16.3.3` | Renderizado e interacción con componentes |
-| jsdom | `^30.1.3` | Simulación del navegador |
-| `@testing-library/jest-dom` | `^7.0.1` | Matchers para el DOM |
-| `@vitest/coverage-v8` | `^5.0.5` | Generación de cobertura mediante V8 |
-
-Vitest funciona como framework y corredor: organiza los casos `describe`/`it`,
-ejecuta el código y presenta los resultados.
-
-## 3. Comandos
-
-Para ejecutar las pruebas sin generar cobertura:
+React Testing Library y jsdom para componentes; Vitest con cobertura V8. Las versiones exactas se conservan en package-lock.json.
 
 ```bash
-npm run test:run
+npm ci
+npm test
+npm run test:coverage -- --coverage.include='src/**/*.{js,jsx}'
+npm run build
+npm run lint
 ```
 
-Para ejecutar las pruebas y generar el reporte:
+## Ejecución actual
 
-```bash
-npm run test:cov
-```
+**84 pruebas aprobadas en 22 archivos**, ninguna fallida. Se incluyen las 77 anteriores y siete pruebas nuevas de administración y selección de categorías. No sumar esta ejecución a las anteriores.
 
-El reporte HTML se genera en:
-
-```text
-coverage/index.html
-```
-
-La carpeta `coverage/` es un resultado generado y está excluida de Git.
-
-## 4. Resultado de la ejecución
-
-Salida validada con `npm run test:cov`:
-
-```text
-Test Files  9 passed (9)
-Tests       23 passed (23)
-
-Statements   : 99.11% (112/113)
-Branches     : 87.01% (67/77)
-Functions    : 100% (51/51)
-Lines        : 99.03% (103/104)
-```
-
-Las ramas no cubiertas corresponden a casos defensivos de persistencia:
-`src/utils/adaptarCatalogo.js` (línea 7), `src/services/citaService.js`
-(líneas 31-46) y `src/services/servicioService.js` (línea 40). La suite sí
-valida los caminos principales de creación, consulta, actualización y
-eliminación.
-
-## 5. Casos cubiertos
-
-| Archivo | Casos | Comportamientos |
-|---|---:|---|
-| `src/components/atoms/CampoTexto.test.jsx` | 1 | Renderizado, valor controlado y cambio |
-| `src/components/atoms/EtiquetaEspecie.test.jsx` | 1 | Renderizado de especie |
-| `src/components/molecules/CampoFormulario.test.jsx` | 1 | Campo, etiqueta y error visible |
-| `src/services/productoService.test.js` | 7 | Listar, obtener, crear, actualizar, eliminar e IDs inexistentes |
-| `src/services/authService.test.js` | 4 | Registro, duplicados, login, credenciales inválidas y cierre |
-| `src/utils/validaciones.test.js` | 3 | Obligatorios, correo, contraseña y confirmación |
-| `src/services/servicioService.test.js` | 2 | Listar, crear, actualizar y eliminar servicios |
-| `src/services/citaService.test.js` | 2 | Crear citas, listar y actualizar estados |
-| `src/utils/iconosCatalogo.test.js` | 1 | Emojis de categorías conocidas y valor predeterminado |
-| **Total** | **23** | **Servicios, validaciones y componentes seleccionados** |
-
-## 6. Métricas
-
-Las métricas se obtienen directamente desde el reporte de Vitest:
-
-- **Statements:** instrucciones ejecutadas.
-- **Branches:** ramas condicionales evaluadas.
-- **Functions:** funciones ejecutadas.
-- **Lines:** líneas ejecutadas.
-
-### Resumen de esta versión
+La cobertura incluye todos los archivos JS/JSX bajo `src`, también los no importados por las pruebas; se excluyen los archivos de tests y el soporte de `src/test`. Se incluyen páginas, servicios, componentes, contextos y utilidades. Las métricas no son el porcentaje de requisitos cumplidos ni un promedio de pruebas aprobadas.
 
 | Métrica | Resultado |
 |---|---:|
-| Statements | 99.11% (112/113) |
-| Branches | 87.01% (67/77) |
-| Functions | 100% (51/51) |
-| Lines | 99.03% (103/104) |
+| Sentencias | 46,43 % (540/1163) |
+| Ramas | 45,16 % (476/1054) |
+| Funciones | 40,45 % (159/393) |
+| Líneas | 52,41 % (423/807) |
 
-La evidencia final debe incluir una captura de la salida de la terminal
-producida por `npm run test:cov` y, si se requiere mayor detalle, una captura
-de `coverage/index.html`.
+El informe HTML se genera en `coverage/index.html`; `coverage/` es un artefacto regenerable y no se incorpora al código fuente. Para el video, ejecutar nuevamente el comando y mostrar su salida y el informe, conservando una captura fechada de la versión final.
 
-## 7. Límites de cobertura
+## Casos incorporados
 
-La suite actual prioriza:
+| Suite | Casos | Evidencia |
+|---|---:|---|
+| AdminCategorias.test.jsx | 5 | Crear y actualizar listado; renombrar sin cambiar tipo y refrescar productos; duplicado conserva formulario; eliminación confirmada rechazada conserva registro; eliminación exitosa actualiza listado. |
+| SelectorCategoria.test.jsx | 2 | Lista solo categorías del tipo correspondiente y selecciona ID; error de consulta y reintento. |
 
-- Reglas puras de validación.
-- Persistencia y operaciones de servicios.
-- Componentes atómicos y moleculares.
+Se conservan las suites de autenticación, permisos, contraseña visible, catálogo, formularios, mascotas, comprobantes, contactos y módulo clínico. Las pruebas de componentes usan API simulada; no se presentan como pruebas de base de datos.
 
-No se cubren completamente mediante pruebas de interfaz:
+## Integración real
 
-- El flujo completo de `Login` con navegación real.
-- Todas las interacciones del panel `/admin`.
-- El recorrido completo de solicitud de cita.
-- Todas las páginas y rutas en un navegador real.
-- Integración con un backend, porque la aplicación usa `localStorage`.
+El ejecutor `scripts/verify-mascotas-citas.py` del backend arranca dos servicios Spring y PostgreSQL efímero, aplica dos veces la migración y comprueba permisos, asociación, renombrado, duplicados, eliminación con 409 y persistencia. Con `--frontend` ejecuta Chromium a través de React/Axios; con `--contract` ejecuta contratos REST. Sus resultados finales se registran en `docs/EFT_CATEGORIAS.md`; no se suman a la cobertura de Vitest.
 
-Estas áreas pueden incorporarse posteriormente con pruebas de componentes,
-`MemoryRouter` y pruebas de integración. Una cobertura alta no garantiza por sí
-sola la ausencia de errores: también es necesario revisar la calidad de las
-aserciones y los flujos funcionales.
+## Análisis y límites
+
+Hay cobertura parcial del panel completo, Mi cuenta y los formularios de producto y servicio. No se ejecutan todas sus combinaciones mediante pruebas de componentes. Los flujos de navegador aportan evidencia funcional separada y no aumentan este porcentaje V8. Se debe ampliar especialmente la cobertura de acciones administrativas, validaciones y fallos de API.
+
+Compilación frontend aprobada, con advertencia de bundle mayor de 500 kB. Lint aprobado sin errores y con once advertencias preexistentes. No se atribuye una nueva auditoría de dependencias ni pruebas en AWS a esta ejecución.
+
+Este documento reemplaza como resultado actual la tabla antigua de 23 pruebas/99,03 % de líneas de una versión basada en localStorage. Esa cifra histórica no representa la integración actual con las API y PostgreSQL. La Guía 21 proporcionada no establece un umbral obligatorio del 80 % de cobertura.

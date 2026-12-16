@@ -1,9 +1,10 @@
 
 import { useState } from 'react'
+import SelectorCategoria from '../molecules/SelectorCategoria'
 
 const inicial = {
   codigo: '',
-  categoria: '',
+  categoriaId: '',
   nombre: '',
   especie: '',
   duracion: '',
@@ -39,6 +40,7 @@ export default function FormularioServicio({
     const ok = await onGuardar({
       ...datos,
       precio: Number(datos.precio),
+      categoriaId: Number(datos.categoriaId),
     })
 
     if (ok && !servicioEditado) setDatos(inicial)
@@ -64,15 +66,7 @@ export default function FormularioServicio({
         </div>
 
         <div className="col-md-4">
-          <label className="form-label" htmlFor="categoria">Categoría</label>
-          <input
-            id="categoria"
-            name="categoria"
-            className="form-control"
-            value={datos.categoria}
-            onChange={cambiar}
-            required
-          />
+          <SelectorCategoria tipo="servicios" id="categoria" value={datos.categoriaId} onChange={cambiar} disabled={guardando} />
         </div>
 
         <div className="col-md-4">

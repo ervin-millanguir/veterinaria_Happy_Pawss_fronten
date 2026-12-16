@@ -9,6 +9,7 @@ const enlaces = [
   {to:'/admin/contactos',texto:'Consultas de contacto',icono:'✉'},
   {to:'/admin/citas',texto:'Citas',icono:'▤'},
   {to:'/admin/productos',texto:'Productos',icono:'▧'},
+  {to:'/admin/categorias',texto:'Categorías',icono:'▦'},
   {to:'/admin/servicios',texto:'Servicios',icono:'✚'},
   {to:'/clinica',texto:'Fichas clínicas',icono:'♡'},
 ]
