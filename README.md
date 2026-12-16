@@ -13,6 +13,8 @@ Proyecto académico de **Desarrollo Fullstack II (DSY1104) — Evaluación Parci
 | Aplicación web | [Happy Paws](https://35.175.2.192/) |
 | Repositorio frontend | [GitHub](https://github.com/ervin-millanguir/veterinaria_Happy_Pawss_fronten) |
 | Repositorio backend | [GitHub](https://github.com/ervin-millanguir/veterinaria_Happy_Pawss_backend) |
+| Documentación del proyecto | [Carpeta de documentación EFT](https://drive.google.com/drive/folders/1F04742ksd05mc7eRSMadX8Zix05sFCn0) |
+| Video de presentación EFT | [Ver presentación](https://drive.google.com/file/d/1SwqBxwL2IRp8UiClR2ZWK2Ylr_u-DQ1Y/view) |
 | Swagger principal | [API de usuarios, catálogo y citas](https://35.175.2.192/api/docs/) |
 | Swagger clínico | [API de fichas, consultas, vacunas y reportes](https://35.175.2.192/api/v1/clinica/docs/) |
 | Health principal | [Estado del servicio](https://35.175.2.192/api/v1/health) |
