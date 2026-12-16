@@ -17,6 +17,7 @@ import CitaResultado from './pages/CitaResultado'
 import MisCitas from './pages/MisCitas'
 import MisMascotas from './pages/MisMascotas'
 import AdminServicios from './pages/AdminServicios'
+import AdminCategorias from './pages/AdminCategorias'
 import AdminCitas from './pages/AdminCitas'
 import AdminDashboard from './pages/AdminDashboard'
 import PlantillaAdmin from './components/templates/PlantillaAdmin'
@@ -37,6 +38,7 @@ export default function App() {
       <Route path="/contacto" element={<PlantillaPublica><Contacto /></PlantillaPublica>} />
       <Route path="/blog" element={<PlantillaPublica><Blog /></PlantillaPublica>} />
       <Route path="/blog/:slug" element={<PlantillaPublica><DetalleArticulo /></PlantillaPublica>} />
+      <Route path="/admin/categorias" element={<RutaProtegida rolesPermitidos={['administrador']}><AdminCategorias /></RutaProtegida>} />
       <Route path="/admin/contactos" element={<RutaProtegida rolesPermitidos={['administrador']}><AdminContactos /></RutaProtegida>} />
       <Route path="/registro" element={<Registro />} />
       <Route path="/login" element={<Login />} />

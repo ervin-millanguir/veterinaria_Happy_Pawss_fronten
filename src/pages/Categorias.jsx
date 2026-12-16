@@ -1,17 +1,11 @@
 import useListaRemota from '../context/useListaRemota'
 
 import { Link } from 'react-router-dom'
-import { listarServicios } from '../services/servicioService'
+import { listarCategorias } from '../services/categoriaService'
 
 export default function Categorias() {
-  const { datos: servicios, cargando, error } = useListaRemota(listarServicios)
-  const categorias = [
-    ...new Set(
-      servicios
-        .map((servicio) => servicio.categoria)
-        .filter(Boolean)
-    ),
-  ].sort((a, b) => a.localeCompare(b, 'es'))
+  const { datos, cargando, error } = useListaRemota(listarCategorias)
+  const categorias = datos.filter(c => c.tipo === 'servicios')
 
   return (
     <section className="container py-5">
@@ -31,15 +25,13 @@ export default function Categorias() {
       ) : (
         <div className="row g-4">
           {categorias.map((categoria) => {
-            const cantidad = servicios.filter(
-              (servicio) => servicio.categoria === categoria
-            ).length
+            const cantidad = Number(categoria.asignados)
 
             return (
-              <div className="col-12 col-sm-6 col-lg-4" key={categoria}>
+              <div className="col-12 col-sm-6 col-lg-4" key={categoria.id}>
                 <article className="card h-100 shadow-sm border-0">
                   <div className="card-body p-4 d-flex flex-column">
-                    <h2 className="h5 fw-bold">{categoria}</h2>
+                    <h2 className="h5 fw-bold">{categoria.nombre}</h2>
 
                     <p className="text-muted">
                       {cantidad}{' '}
@@ -47,7 +39,7 @@ export default function Categorias() {
                     </p>
 
                     <Link
-                      to={`/servicios?categoria=${encodeURIComponent(categoria)}`}
+                      to={`/servicios?categoria=${encodeURIComponent(categoria.nombre)}`}
                       className="btn btn-success mt-auto"
                     >
                       Ver servicios

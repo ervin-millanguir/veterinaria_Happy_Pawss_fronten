@@ -1,26 +1,15 @@
 import { useState } from 'react'
+import SelectorCategoria from '../molecules/SelectorCategoria'
 
 const datosVacios = {
   nombre: '',
-  categoria: '',
+  categoriaId: '',
   principioActivo: '',
   presentacion: '',
   especie: '',
   stock: '',
   precio: '',
 }
-
-const categorias = [
-  'Alimentos',
-  'Juguetes',
-  'Higiene y cuidado',
-  'Medicamentos',
-  'Vacunas',
-  'Antiparasitarios',
-  'Accesorios',
-  'Transporte',
-  'Otro',
-]
 
 function datosDesdeProducto(producto) {
   if (!producto) {
@@ -29,7 +18,7 @@ function datosDesdeProducto(producto) {
 
   return {
     nombre: producto.nombre ?? '',
-    categoria: producto.categoria ?? '',
+    categoriaId: String(producto.categoriaId ?? ''),
     principioActivo: producto.principioActivo ?? '',
     presentacion: producto.presentacion ?? '',
     especie: producto.especie ?? '',
@@ -57,7 +46,7 @@ export default function FormularioProducto({
 
     if (
       !datos.nombre.trim() ||
-      !datos.categoria.trim() ||
+      !String(datos.categoriaId).trim() ||
       !datos.presentacion.trim() ||
       !datos.especie.trim()
     ) {
@@ -80,7 +69,7 @@ export default function FormularioProducto({
     onSolicitarGuardar({
       ...datos,
       nombre: datos.nombre.trim(),
-      categoria: datos.categoria.trim(),
+      categoriaId: Number(datos.categoriaId),
       principioActivo: datos.principioActivo.trim(),
       presentacion: datos.presentacion.trim(),
       especie: datos.especie.trim(),
@@ -120,27 +109,7 @@ export default function FormularioProducto({
           </div>
         ))}
         <div className="col-12 col-md-6 mb-3">
-          <label className="form-label" htmlFor="producto-categoria">
-            Categoría
-          </label>
-          <select
-            id="producto-categoria"
-            name="categoria"
-            className="form-select"
-            value={datos.categoria}
-            onChange={manejarCambio}
-            required
-          >
-            <option value="">Selecciona una categoría</option>
-            {datos.categoria && !categorias.includes(datos.categoria) && (
-              <option value={datos.categoria}>{datos.categoria}</option>
-            )}
-            {categorias.map((categoria) => (
-              <option key={categoria} value={categoria}>
-                {categoria}
-              </option>
-            ))}
-          </select>
+          <SelectorCategoria tipo="productos" id="producto-categoria" value={datos.categoriaId} onChange={manejarCambio} />
         </div>
         <div className="col-6 mb-3">
           <label className="form-label" htmlFor="producto-stock">
