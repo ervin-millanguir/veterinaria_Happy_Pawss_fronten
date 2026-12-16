@@ -6,6 +6,7 @@ import SelectorTema from '../atoms/SelectorTema'
 const enlaces = [
   {to:'/admin',texto:'Resumen',icono:'▦',exacto:true},
   {to:'/admin/usuarios',texto:'Usuarios',icono:'♙'},
+  {to:'/admin/contactos',texto:'Consultas de contacto',icono:'✉'},
   {to:'/admin/citas',texto:'Citas',icono:'▤'},
   {to:'/admin/productos',texto:'Productos',icono:'▧'},
   {to:'/admin/servicios',texto:'Servicios',icono:'✚'},

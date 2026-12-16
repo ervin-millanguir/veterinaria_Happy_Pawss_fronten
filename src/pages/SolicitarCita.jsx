@@ -37,6 +37,7 @@ export default function SolicitarCita() {
             onSolicitar={guardarSolicitud}
             guardando={guardando}
             servicioInicial={searchParams.get('servicio') || ''}
+            mascotaInicial={searchParams.get('mascota') || ''}
           />
         </div>
       </div>

@@ -984,3 +984,9 @@ img {
     grid-row: 1;
   }
 }
+
+/* Contenido público y mensajes: misma identidad, lectura adaptable. */
+.hp-public-page { min-width: 0; }
+.hp-article { max-width: 850px; margin-inline: auto; }
+.hp-contact-message { overflow-wrap: anywhere; }
+.hp-message-text { white-space: pre-wrap; }

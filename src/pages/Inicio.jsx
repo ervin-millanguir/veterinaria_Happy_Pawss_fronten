@@ -28,11 +28,11 @@ function ResumenCliente() {
 
 export default function Inicio() {
   const { productos, cargando, error } = useProductos()
-  const { usuario } = useAuth()
-  const cliente = normalizarRol(usuario?.rol) === 'dueno_mascota'
+  const { usuario, estaAutenticado } = useAuth()
+  const cliente = estaAutenticado && normalizarRol(usuario?.rol) === 'dueno_mascota'
   const servicios = useListaRemota(listarServicios)
   return <div className="hp-home">
-    <section className="hp-hero"><div><span className="hp-kicker">♥ Salud y bienestar animal</span><h1>Bienvenido a <em>Happy Paws</em></h1><p>Cuida la salud de tus mascotas en un solo lugar. Consulta servicios, productos e historial veterinario.</p><div className="d-flex flex-wrap gap-2"><Link to="/servicios" className="btn btn-success">Ver servicios</Link>{cliente&&<Link to="/solicitar-cita" className="btn btn-outline-success">Solicitar una cita</Link>}<Link to="/clinica" className="btn btn-outline-success">Fichas clínicas</Link></div></div><GaleriaMascotas /></section>
+    <section className="hp-hero"><div><span className="hp-kicker">♥ Salud y bienestar animal</span><h1>Bienvenido a <em>Happy Paws</em></h1><p>Cuida la salud de tus mascotas en un solo lugar. Consulta servicios, productos e historial veterinario.</p><div className="d-flex flex-wrap gap-2"><Link to="/servicios" className="btn btn-success">Ver servicios</Link>{cliente&&<Link to="/solicitar-cita" className="btn btn-outline-success">Solicitar una cita</Link>}{estaAutenticado ? <Link to="/clinica" className="btn btn-outline-success">Fichas clínicas</Link> : <Link to="/registro" className="btn btn-outline-success">Crear mi cuenta</Link>}</div></div><GaleriaMascotas /></section>
     <div className={`hp-home-grid ${cliente?'':'hp-home-wide'}`}>
       <div className="hp-home-main">
         <section aria-labelledby="servicios-destacados"><div className="hp-section-heading"><h2 id="servicios-destacados">Servicios destacados</h2><Link to="/servicios">Ver todos →</Link></div>

@@ -98,7 +98,7 @@ export default function Servicios() {
         </div>
       </div>
 
-      {serviciosFiltrados.length > 0 ? (
+      {!cargando && !error && (serviciosFiltrados.length > 0 ? (
         <>
           <p className="small text-secondary mb-3" aria-live="polite">
             {serviciosFiltrados.length}{' '}
@@ -123,7 +123,7 @@ export default function Servicios() {
             Ver todos los servicios
           </button>
         </div>
-      )}
+      ))}
     </section>
   )
 }

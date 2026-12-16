@@ -5,3 +5,5 @@ export async function listarConsultas(id) { return (await api.get(`/clinica/masc
 export async function guardarMascota(datos, id) { return (await (id ? api.put(`/clinica/mascotas/${id}`, datos) : api.post('/clinica/mascotas', datos))).data }
 export async function registrarConsulta(id, datos) { return (await api.post(`/clinica/mascotas/${id}/consultas`, datos)).data }
 export async function consultarReporte(rango) { return (await api.get('/clinica/reportes', {params:rango})).data }
+
+export async function registrarMiMascota({ nombre, especie, raza }) { return (await api.post('/clinica/mis-mascotas', { nombre, especie, raza })).data }

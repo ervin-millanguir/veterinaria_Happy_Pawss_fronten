@@ -36,11 +36,17 @@ const campos = [
     tipo: 'tel',
     placeholder: '+56 9 1234 5678',
   },
-  { id: 'contrasena', etiqueta: 'Contraseña', tipo: 'password' },
+  {
+    id: 'contrasena',
+    etiqueta: 'Contraseña',
+    tipo: 'password',
+    mostrarControlContrasena: true,
+  },
   {
     id: 'confirmarContrasena',
     etiqueta: 'Confirmar contraseña',
     tipo: 'password',
+    mostrarControlContrasena: true,
   },
 ]
 

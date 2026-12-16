@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { listarMascotas, listarAvisos, listarConsultas, guardarMascota, registrarConsulta, consultarReporte } from '../services/clinicaService'
 import { listarUsuarios } from '../services/authService'
 import { listarCitas } from '../services/citaService'
@@ -44,6 +45,7 @@ function ContenidoClinico({ role }) {
   function edit(p){setPet({...p,duenoId:String(p.duenoId)});setEditing(p.id)}
   const field=(label,key,type='text',max)=> <label className="form-label w-100">{label}<input className="form-control" type={type} maxLength={max} required={['nombre','fecha','diagnostico'].includes(key)} value={pet[key]??''} onChange={e=>setPet({...pet,[key]:e.target.value})}/></label>
   return <div className="hp-clinic"><section className="hp-hero hp-hero-clinic"><div><span className="hp-kicker">Salud de las mascotas</span><h1>Fichas clínicas</h1><p>Historial de mascotas, consultas y vacunación.</p></div><GaleriaMascotas /></section>
+    {!staff&&<p><Link className="btn btn-success" to="/mis-mascotas">Registrar y consultar mis mascotas</Link></p>}
     {error&&<div role="alert" className="alert alert-danger">{error}</div>}{notice&&<div role="status" className="alert alert-success">{notice}</div>}
     <div className="hp-clinic-grid"><div className="hp-clinic-main">
     {staff&&<form className="card p-4 mb-4" onSubmit={savePet}><h2 className="h5">{editing?'Editar ficha':'Registrar mascota'}</h2>

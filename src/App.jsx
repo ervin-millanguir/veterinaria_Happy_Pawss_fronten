@@ -15,6 +15,7 @@ import DetalleProducto from './pages/DetalleProducto'
 import SolicitarCita from './pages/SolicitarCita'
 import CitaResultado from './pages/CitaResultado'
 import MisCitas from './pages/MisCitas'
+import MisMascotas from './pages/MisMascotas'
 import AdminServicios from './pages/AdminServicios'
 import AdminCitas from './pages/AdminCitas'
 import AdminDashboard from './pages/AdminDashboard'
@@ -23,99 +24,92 @@ import AdminUsuarios from './pages/AdminUsuarios'
 import MiCuenta from './pages/MiCuenta'
 import Clinica from './pages/Clinica'
 import Ubicacion from './pages/Ubicacion'
+import Nosotros from './pages/Nosotros'
+import Contacto from './pages/Contacto'
+import { Blog, DetalleArticulo } from './pages/Blog'
+import AdminContactos from './pages/AdminContactos'
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
+      <Route path="/" element={<PlantillaPublica><Inicio /></PlantillaPublica>} />
+      <Route path="/nosotros" element={<PlantillaPublica><Nosotros /></PlantillaPublica>} />
+      <Route path="/contacto" element={<PlantillaPublica><Contacto /></PlantillaPublica>} />
+      <Route path="/blog" element={<PlantillaPublica><Blog /></PlantillaPublica>} />
+      <Route path="/blog/:slug" element={<PlantillaPublica><DetalleArticulo /></PlantillaPublica>} />
+      <Route path="/admin/contactos" element={<RutaProtegida rolesPermitidos={['administrador']}><AdminContactos /></RutaProtegida>} />
       <Route path="/registro" element={<Registro />} />
       <Route path="/login" element={<Login />} />
 
       <Route
         path="/inicio"
         element={
-          <RutaProtegida>
-            <PlantillaPublica>
-              <Inicio />
-            </PlantillaPublica>
-          </RutaProtegida>
+          <PlantillaPublica>
+            <Inicio />
+          </PlantillaPublica>
         }
       />
 
       <Route
         path="/servicios"
         element={
-          <RutaProtegida>
-            <PlantillaPublica>
-              <Servicios />
-            </PlantillaPublica>
-          </RutaProtegida>
+          <PlantillaPublica>
+            <Servicios />
+          </PlantillaPublica>
         }
       />
 
       <Route
         path="/servicios/:id"
         element={
-          <RutaProtegida>
-            <PlantillaPublica>
-              <DetalleServicio />
-            </PlantillaPublica>
-          </RutaProtegida>
+          <PlantillaPublica>
+            <DetalleServicio />
+          </PlantillaPublica>
         }
       />
 
       <Route
         path="/categorias"
         element={
-          <RutaProtegida>
-            <PlantillaPublica>
-              <Categorias />
-            </PlantillaPublica>
-          </RutaProtegida>
+          <PlantillaPublica>
+            <Categorias />
+          </PlantillaPublica>
         }
       />
 
       <Route
         path="/productos"
         element={
-          <RutaProtegida>
-            <PlantillaPublica>
-              <Productos />
-            </PlantillaPublica>
-          </RutaProtegida>
+          <PlantillaPublica>
+            <Productos />
+          </PlantillaPublica>
         }
       />
 
       <Route
         path="/productos/:id"
         element={
-          <RutaProtegida>
-            <PlantillaPublica>
-              <DetalleProducto />
-            </PlantillaPublica>
-          </RutaProtegida>
+          <PlantillaPublica>
+            <DetalleProducto />
+          </PlantillaPublica>
         }
       />
 
       <Route
         path="/categoria/:nombre"
         element={
-          <RutaProtegida>
-            <PlantillaPublica>
-              <Productos />
-            </PlantillaPublica>
-          </RutaProtegida>
+          <PlantillaPublica>
+            <Productos />
+          </PlantillaPublica>
         }
       />
 
       <Route
         path="/buscar/:texto"
         element={
-          <RutaProtegida>
-            <PlantillaPublica>
-              <Productos />
-            </PlantillaPublica>
-          </RutaProtegida>
+          <PlantillaPublica>
+            <Productos />
+          </PlantillaPublica>
         }
       />
 
@@ -157,8 +151,9 @@ export default function App() {
         }
       />
 
+      <Route path="/mis-mascotas" element={<RutaProtegida rolesPermitidos={['dueno_mascota']}><PlantillaPublica><MisMascotas /></PlantillaPublica></RutaProtegida>} />
       <Route path="/clinica" element={<RutaProtegida><PlantillaPublica><Clinica /></PlantillaPublica></RutaProtegida>} />
-      <Route path="/ubicacion" element={<RutaProtegida><PlantillaPublica><Ubicacion /></PlantillaPublica></RutaProtegida>} />
+      <Route path="/ubicacion" element={<PlantillaPublica><Ubicacion /></PlantillaPublica>} />
       <Route path="/mi-cuenta" element={<RutaProtegida><PlantillaPublica><MiCuenta /></PlantillaPublica></RutaProtegida>} />
       <Route path="/admin/usuarios" element={<RutaProtegida rolesPermitidos={['administrador']}><AdminUsuarios /></RutaProtegida>} />
 

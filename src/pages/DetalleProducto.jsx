@@ -13,7 +13,8 @@ export default function DetalleProducto() {
   const { productos, cargando, error } = useProductos()
   const producto = productos.find((item) => String(item.id) === String(id))
 
-  if (cargando || error) return <p className="p-4" role="status">{error || "Cargando producto..."}</p>
+  if (cargando) return <p className="p-4" role="status">Cargando producto...</p>
+  if (error) return <p className="alert alert-danger" role="alert">{error}</p>
   if (!producto) {
     return (
       <section className="container py-5 text-center">
