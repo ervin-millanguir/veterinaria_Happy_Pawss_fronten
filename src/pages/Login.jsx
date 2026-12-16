@@ -56,7 +56,7 @@ export default function Login() {
       <header className="hp-auth-heading"><h1>¡Bienvenido de nuevo!</h1><p>Inicia sesión en tu cuenta de Happy Paws.</p></header>
       <form onSubmit={manejarEnvio} className="hp-auth-form">
         <CampoFormulario id="correo" etiqueta="Correo electrónico" tipo="email" valor={datos.correo} onChange={manejarCambio} placeholder="nombre@correo.cl" />
-        <CampoFormulario id="contrasena" etiqueta="Contraseña" tipo="password" valor={datos.contrasena} onChange={manejarCambio} />
+        <CampoFormulario id="contrasena" etiqueta="Contraseña" tipo="password" valor={datos.contrasena} onChange={manejarCambio} mostrarControlContrasena />
         <Boton tipo="submit" variante="success" disabled={cargando}>{cargando ? 'Ingresando...' : 'Ingresar'}</Boton>
         {error && <div className="alert alert-danger mt-3" role="alert">{error}</div>}
       </form>

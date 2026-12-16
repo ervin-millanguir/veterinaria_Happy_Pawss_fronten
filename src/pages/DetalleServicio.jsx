@@ -12,10 +12,11 @@ export default function DetalleServicio() {
     (item) => String(item.id) === String(id)
   )
 
-  if (cargando || error) return <p className="p-4" role="status">{error || "Cargando servicio..."}</p>
+  if (cargando) return <p className="p-4" role="status">Cargando servicio...</p>
+  if (error) return <p className="alert alert-danger" role="alert">{error}</p>
   if (!servicio) {
     return (
-      <main className="container py-5 text-center">
+      <section className="container py-5 text-center">
         <h1 className="fw-bold">Servicio no encontrado</h1>
         <p className="text-muted">
           No encontramos el servicio que estás buscando.
@@ -23,12 +24,12 @@ export default function DetalleServicio() {
         <Link to="/servicios" className="btn btn-success">
           Volver a los servicios
         </Link>
-      </main>
+      </section>
     )
   }
 
   return (
-    <main className="container py-5">
+    <section className="container py-5">
       <div className="row justify-content-center">
         <div className="col-12 col-lg-8">
           <nav aria-label="Ruta de navegación" className="mb-4">
@@ -102,6 +103,6 @@ export default function DetalleServicio() {
           </article>
         </div>
       </div>
-    </main>
+    </section>
   )
 }

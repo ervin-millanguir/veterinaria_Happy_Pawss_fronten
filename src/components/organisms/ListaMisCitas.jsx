@@ -1,4 +1,5 @@
 
+import { Link } from 'react-router-dom'
 import EtiquetaEstadoCita from '../atoms/EtiquetaEstadoCita'
 
 export default function ListaMisCitas({ citas = [] }) {
@@ -35,6 +36,7 @@ export default function ListaMisCitas({ citas = [] }) {
               <p className="mb-0">
                 <strong>Motivo:</strong> {cita.motivo}
               </p>
+              <Link className="btn btn-outline-success mt-3" to={`/cita-resultado?id=${cita.id}`}>Ver comprobante #{cita.id}</Link>
             </div>
           </article>
         </div>

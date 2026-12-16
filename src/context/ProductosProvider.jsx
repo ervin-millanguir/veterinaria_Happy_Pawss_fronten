@@ -16,8 +16,8 @@ export default function ProductosProvider({ children }) {
   }, [])
   useEffect(() => {
     let vigente = true
-    setProductos([]); setError(''); setCargando(estaAutenticado)
-    if (estaAutenticado) productoService.listarProductos().then(datos => { if (vigente) setProductos(datos) })
+    setProductos([]); setError(''); setCargando(true)
+    productoService.listarProductos().then(datos => { if (vigente) setProductos(datos) })
       .catch(e => { if (vigente) setError(e.response?.data?.mensaje || 'No se pudo cargar el catálogo') })
       .finally(() => { if (vigente) setCargando(false) })
     return () => { vigente = false }

@@ -192,11 +192,11 @@ export default function Productos({ modoAdministracion = false }) {
           </button>
         )}
       </div>
-      <ListaProductos
+      {!cargando && !error && <ListaProductos
         productos={productosFiltrados}
         onEditar={modoAdministracion ? setProductoEditado : undefined}
         onEliminar={modoAdministracion ? eliminarProducto : undefined}
-      />
+      />}
     </section>
   )
 }

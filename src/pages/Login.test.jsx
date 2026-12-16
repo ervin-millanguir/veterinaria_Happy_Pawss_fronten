@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Login from './Login'
@@ -44,10 +44,29 @@ describe('Acceso y preferencias visuales',()=>{
     await waitFor(()=>expect(iniciarSesion).toHaveBeenCalledWith('prueba@example.com','clave-ficticia'))
     expect(await screen.findByRole('alert')).toHaveTextContent('Credenciales inválidas')
   })
+  it('permite mostrar la contraseña en el acceso',()=>{
+    mostrar()
+    const contrasena = screen.getByLabelText('Contraseña')
+    expect(contrasena).toHaveAttribute('type','password')
+
+    fireEvent.click(screen.getByRole('button',{name:'Mostrar contraseña'}))
+    expect(contrasena).toHaveAttribute('type','text')
+  })
   it('registro reutiliza la preferencia de tema',()=>{
     localStorage.setItem('happyPawsTema','dark');mostrar(Registro,'/registro')
     expect(screen.getByRole('heading',{name:'Crea tu cuenta'})).toBeInTheDocument()
     expect(page.opcionTema('Modo oscuro')).toHaveAttribute('aria-pressed','true')
     expect(screen.getByLabelText('Confirmar contraseña')).toBeInTheDocument()
+  })
+  it('permite mostrar por separado la contraseña y su confirmación al registrarse',()=>{
+    mostrar(Registro,'/registro')
+    const contrasena = screen.getByLabelText('Contraseña')
+    const confirmacion = screen.getByLabelText('Confirmar contraseña')
+
+    fireEvent.click(screen.getByRole('button',{name:'Mostrar contraseña'}))
+    fireEvent.click(screen.getByRole('button',{name:'Mostrar confirmación de contraseña'}))
+
+    expect(contrasena).toHaveAttribute('type','text')
+    expect(confirmacion).toHaveAttribute('type','text')
   })
 })

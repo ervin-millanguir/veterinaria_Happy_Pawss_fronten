@@ -14,7 +14,7 @@ export default function Categorias() {
   ].sort((a, b) => a.localeCompare(b, 'es'))
 
   return (
-    <main className="container py-5">
+    <section className="container py-5">
       <div className="text-center mb-5">
         <h1 className="fw-bold text-success">Categorías de servicios</h1>
         <p className="text-muted">
@@ -24,7 +24,7 @@ export default function Categorias() {
 
       {cargando && <p role="status">Cargando datos...</p>}
       {error && <div className="alert alert-danger" role="alert">{error}</div>}
-      {categorias.length === 0 ? (
+      {!cargando && !error && (categorias.length === 0 ? (
         <div className="alert alert-info text-center">
           No hay categorías disponibles.
         </div>
@@ -58,13 +58,13 @@ export default function Categorias() {
             )
           })}
         </div>
-      )}
+      ))}
 
       <div className="text-center mt-5">
         <Link to="/inicio" className="btn btn-outline-success">
           Volver al inicio
         </Link>
       </div>
-    </main>
+    </section>
   )
 }

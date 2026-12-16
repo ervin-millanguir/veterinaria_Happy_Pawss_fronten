@@ -5,14 +5,18 @@ import useAuth from '../../context/useAuth'
 import Marca from '../atoms/Marca'
 import SelectorTema from '../atoms/SelectorTema'
 const enlaces = [
-  {ruta:'/inicio',texto:'Inicio'},
+  {ruta:'/',texto:'Inicio'},
+  {ruta:'/nosotros',texto:'Nosotros'},
+  {ruta:'/blog',texto:'Blog'},
+  {ruta:'/contacto',texto:'Contacto'},
   {ruta:'/servicios',texto:'Servicios'},
   {ruta:'/categorias',texto:'Categorías'},
   {ruta:'/productos',texto:'Productos'},
+  {ruta:'/mis-mascotas',texto:'Mis mascotas',sesion:true,cliente:true},
   {ruta:'/solicitar-cita',texto:'Solicitar cita',sesion:true,cliente:true},
   {ruta:'/mis-citas',texto:'Mis citas',sesion:true,cliente:true},
   {ruta:'/clinica',texto:'Fichas',sesion:true},
-  {ruta:'/ubicacion',texto:'Ubicación',sesion:true},
+  {ruta:'/ubicacion',texto:'Ubicación'},
   {ruta:'/mi-cuenta',texto:'Mi cuenta',sesion:true},
   {ruta:'/admin',texto:'Administración',admin:true},
   {ruta:'/admin/usuarios',texto:'Usuarios',admin:true},
@@ -25,7 +29,7 @@ export default function Navbar() {
   function salir() { cerrarSesion();setAbierto(false);navegar('/login',{replace:true}) }
   return <nav className='navbar navbar-expand-xxl navbar-happy-paws sticky-top' aria-label='Navegación principal'>
     <div className='container-fluid px-3 px-xl-4'>
-      <Link to='/inicio' className='navbar-brand navbar-marca' onClick={()=>setAbierto(false)}><Marca /></Link>
+      <Link to='/' className='navbar-brand navbar-marca' onClick={()=>setAbierto(false)}><Marca /></Link>
       <button className='navbar-toggler navbar-toggler-happy' type='button' aria-label='Abrir o cerrar menú' aria-expanded={abierto} aria-controls='menu-principal' onClick={()=>setAbierto(!abierto)}><span className='navbar-toggler-icon'/></button>
       <div id='menu-principal' className={`collapse navbar-collapse${abierto?' show':''}`}>
         <ul className='navbar-nav ms-xxl-auto align-items-xxl-center gap-1 py-3 py-xxl-0'>

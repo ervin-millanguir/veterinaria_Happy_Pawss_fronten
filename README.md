@@ -1,5 +1,8 @@
 # Happy Paws — Frontend
 
+> **EFT — mejoras en revisión:** vistas públicas, Contacto persistente y mascotas/citas. [Cambios, pruebas y aplicación](docs/EFT_PUBLICO_CONTACTO.md). Validado en aislamiento; no desplegado en AWS.
+
+
 **Plataforma web de gestión veterinaria y bienestar animal**
 
 Happy Paws facilita la atención veterinaria mediante una interfaz web que permite consultar productos y servicios, solicitar citas, administrar usuarios y gestionar fichas clínicas de mascotas. La aplicación integra autenticación, permisos por roles, historial clínico y avisos de vacunación en una experiencia adaptable a distintos dispositivos, con modo claro y oscuro.
@@ -38,7 +41,7 @@ Proyecto académico de **Desarrollo Fullstack II (DSY1104) — Evaluación Parci
 
 ### Catálogo de productos
 
-- Catálogo protegido por autenticación y conectado a PostgreSQL mediante API REST.
+- Catálogo público conectado a PostgreSQL mediante API REST; cambios reservados al administrador.
 - Consulta de productos, precios, existencias, categorías y detalles disponibles.
 - Búsqueda por nombre, principio activo o especie; filtro por categoría.
 - Iconografía representativa de los productos.
@@ -53,7 +56,8 @@ Proyecto académico de **Desarrollo Fullstack II (DSY1104) — Evaluación Parci
 
 ### Gestión de citas
 
-- Solicitud de cita con datos de la mascota, servicio, motivo, fecha y hora.
+- Registro propio de mascotas desde Mis mascotas, sin permisos para escribir datos clínicos.
+- Solicitud de cita seleccionando una mascota registrada, servicio, motivo, fecha y hora.
 - Resumen de la solicitud y consulta de citas propias desde Mis citas.
 - Administración y recepción pueden consultar citas, gestionar estados y reagendar las pendientes o confirmadas.
 - Estados de cita: pendiente, confirmada, atendida y cancelada.
@@ -92,6 +96,7 @@ Proyecto académico de **Desarrollo Fullstack II (DSY1104) — Evaluación Parci
 | Panel administrativo general | Sí | No | No |
 | CRUD de usuarios y asignación de roles | Sí | No | No |
 | CRUD de productos y servicios | Sí | No | No |
+| Registrar mascotas propias (datos básicos) | No | No | Sí |
 | Solicitar y consultar citas propias | No | No | Sí |
 | Gestionar y reagendar citas | Sí | Sí | No |
 | Registrar y editar fichas de mascotas | Sí | Sí* | No |
@@ -160,15 +165,19 @@ El servicio clínico revalida la identidad mediante comunicación REST con el se
 
 | Ruta | Función |
 |---|---|
-| `/`, `/login` | Inicio de sesión y elección de tema |
+| `/`, `/inicio` | Inicio público y resumen privado según sesión |
+| `/login` | Inicio de sesión y elección de tema |
 | `/registro` | Registro de usuario |
-| `/inicio` | Inicio autenticado |
+| `/nosotros`, `/contacto` | Información del proyecto y formulario persistente |
+| `/blog`, `/blog/:slug` | Dos artículos y sus detalles públicos |
+| `/admin/contactos` | Mensajes recibidos, sólo administrador |
 | `/servicios`, `/servicios/:id` | Servicios y detalle |
 | `/categorias` | Categorías de servicios |
 | `/productos`, `/productos/:id` | Catálogo y detalle de productos |
 | `/categoria/:nombre`, `/buscar/:texto` | Filtros y búsqueda de productos |
 | `/solicitar-cita`, `/cita-resultado` | Solicitud y resumen de cita |
-| `/mis-citas` | Citas del propietario |
+| `/mis-mascotas` | Registrar y consultar mascotas propias |
+| `/mis-citas` | Citas del propietario y acceso a comprobantes |
 | `/mi-cuenta` | Perfil del usuario |
 | `/clinica` | Fichas, historial, vacunas y reportes según rol |
 | `/ubicacion` | Mapa e indicaciones |
@@ -177,7 +186,7 @@ El servicio clínico revalida la identidad mediante comunicación REST con el se
 | `/admin/productos`, `/admin/servicios` | Gestión de catálogo |
 | `/admin/citas` | Gestión de citas por personal autorizado |
 
-Las vistas de negocio requieren autenticación. React Router aplica restricciones por rol y las API validan identidad, permisos y titularidad.
+Inicio, catálogo, detalles, categorías, mapa, Nosotros, Contacto y Blog son públicos. Las citas, mascotas, perfiles, fichas y administración requieren sesión y permisos. Las API verifican identidad, rol y titularidad.
 
 ## Instalación y ejecución local
 
@@ -212,6 +221,8 @@ Las variables `VITE_` son visibles para el navegador: no deben contener secretos
 | `npm run test:coverage` | Generación de informe de cobertura |
 
 ## Pruebas y resultados
+
+La tabla siguiente conserva la evidencia histórica de EP3. Para las ejecuciones del incremento EFT y la cobertura actual, consultar [EFT público y Contacto](docs/EFT_PUBLICO_CONTACTO.md); no sumar ambas como una misma ejecución.
 
 | Suite | Pruebas aprobadas registradas |
 |---|---:|
